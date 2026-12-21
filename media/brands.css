@@ -1,0 +1,43 @@
+.ico.b-mysql { background: rgba(255, 255, 255, 0.92); }
+.ico.b-mariadb { background: rgba(255, 255, 255, 0.92); }
+.ico.b-postgres { background: #4169E133; }
+.ico.b-redis { background: #FF443833; }
+.ico.b-mongodb { background: #47A24833; }
+.ico.b-nginx { background: #00963933; }
+.ico.b-apache { background: #7C297D33; }
+.ico.b-node { background: #5FA04E33; }
+.ico.b-php { background: #777BB433; }
+.ico.b-laravel { background: #FF2D2033; }
+.ico.b-python { background: #3776AB33; }
+.ico.b-ruby { background: #CC342D33; }
+.ico.b-go { background: #00ADD833; }
+.ico.b-java { background: rgba(255, 255, 255, 0.92); }
+.ico.b-rabbitmq { background: #FF660033; }
+.ico.b-elasticsearch { background: #00557133; }
+.ico.b-kibana { background: #00557133; }
+.ico.b-minio { background: #C72E4933; }
+.ico.b-traefik { background: #24A1C133; }
+.ico.b-caddy { background: #1F88C033; }
+.ico.b-grafana { background: #F4680033; }
+.ico.b-prometheus { background: #E6522C33; }
+.ico.b-phpmyadmin { background: #6C78AF33; }
+.ico.b-selenium { background: rgba(255, 255, 255, 0.92); }
+.ico.b-meilisearch { background: #FF5CAA33; }
+.ico.b-clickhouse { background: #FFCC0133; }
+.ico.b-influxdb { background: #22ADF633; }
+.ico.b-cassandra { background: #1287B133; }
+.ico.b-nuxt { background: #00DC8233; }
+.ico.b-vue { background: #4FC08D33; }
+.ico.b-react { background: #61DAFB33; }
+.ico.b-sqlite { background: rgba(255, 255, 255, 0.92); }
+.ico.b-kafka { background: rgba(255, 255, 255, 0.92); }
+.ico.b-portainer { background: #13BEF933; }
+.ico.b-wordpress { background: #21759B33; }
+.ico.b-dotnet { background: #512BD433; }
+.ico.b-rust { background: rgba(255, 255, 255, 0.92); }
+.ico.b-supabase { background: #3FCF8E33; }
+.ico.b-keycloak { background: #4D4D4D33; }
+.ico.b-vault { background: rgba(255, 255, 255, 0.92); }
+.ico.b-consul { background: #F24C5333; }
+.ico.b-nats { background: #27AAE133; }
+.ico.b-docker { background: #6172FF33; }
