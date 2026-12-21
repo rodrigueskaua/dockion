@@ -1,0 +1,301 @@
+{
+  "name": "dockion",
+  "displayName": "dockion - Docker & Compose",
+  "description": "Manage Docker containers grouped by Compose project: status, ports, logs and details in the sidebar. Works with OrbStack, Docker Desktop and Colima.",
+  "version": "0.2.0",
+  "publisher": "rodrigueskaua",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "docker",
+    "compose",
+    "containers",
+    "orbstack",
+    "colima",
+    "docker desktop",
+    "logs",
+    "devops"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dockion",
+          "title": "dockion",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "dockion": [
+        {
+          "type": "webview",
+          "id": "dockion.containers",
+          "name": "dockion"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dockion.refresh",
+        "title": "Refresh",
+        "category": "dockion",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dockion.startDocker",
+        "title": "Start Docker",
+        "category": "dockion",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "dockion.start",
+        "title": "Start",
+        "category": "dockion",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dockion.stop",
+        "title": "Stop",
+        "category": "dockion",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "dockion.restart",
+        "title": "Restart",
+        "category": "dockion",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "dockion.logs",
+        "title": "Show Logs",
+        "category": "dockion",
+        "icon": "$(output)"
+      },
+      {
+        "command": "dockion.logsTerminal",
+        "title": "Show Logs in Terminal",
+        "category": "dockion"
+      },
+      {
+        "command": "dockion.shell",
+        "title": "Open Shell",
+        "category": "dockion",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "dockion.openBrowser",
+        "title": "Open in Browser",
+        "category": "dockion",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dockion.copyUrl",
+        "title": "Copy URL",
+        "category": "dockion",
+        "icon": "$(link)"
+      },
+      {
+        "command": "dockion.copyId",
+        "title": "Copy Container ID",
+        "category": "dockion",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "dockion.inspect",
+        "title": "Inspect",
+        "category": "dockion",
+        "icon": "$(json)"
+      },
+      {
+        "command": "dockion.projectUp",
+        "title": "Compose Up",
+        "category": "dockion",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dockion.projectStop",
+        "title": "Compose Stop",
+        "category": "dockion",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "dockion.projectRestart",
+        "title": "Compose Restart",
+        "category": "dockion",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "dockion.openComposeFile",
+        "title": "Open Compose File",
+        "category": "dockion",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "dockion.openProjectFolder",
+        "title": "Open Project Folder",
+        "category": "dockion",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "dockion.revealProject",
+        "title": "Reveal in Finder",
+        "category": "dockion",
+        "icon": "$(folder)"
+      },
+      {
+        "command": "dockion.openUrl",
+        "title": "Open URL",
+        "category": "dockion"
+      },
+      {
+        "command": "dockion.openDetails",
+        "title": "Show Details",
+        "category": "dockion",
+        "icon": "$(info)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dockion.refresh",
+          "when": "view == dockion.containers",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "dockion.openUrl",
+          "when": "false"
+        },
+        {
+          "command": "dockion.start",
+          "when": "false"
+        },
+        {
+          "command": "dockion.stop",
+          "when": "false"
+        },
+        {
+          "command": "dockion.restart",
+          "when": "false"
+        },
+        {
+          "command": "dockion.logs",
+          "when": "false"
+        },
+        {
+          "command": "dockion.shell",
+          "when": "false"
+        },
+        {
+          "command": "dockion.openBrowser",
+          "when": "false"
+        },
+        {
+          "command": "dockion.copyUrl",
+          "when": "false"
+        },
+        {
+          "command": "dockion.copyId",
+          "when": "false"
+        },
+        {
+          "command": "dockion.inspect",
+          "when": "false"
+        },
+        {
+          "command": "dockion.projectUp",
+          "when": "false"
+        },
+        {
+          "command": "dockion.projectStop",
+          "when": "false"
+        },
+        {
+          "command": "dockion.projectRestart",
+          "when": "false"
+        },
+        {
+          "command": "dockion.openComposeFile",
+          "when": "false"
+        },
+        {
+          "command": "dockion.openProjectFolder",
+          "when": "false"
+        },
+        {
+          "command": "dockion.revealProject",
+          "when": "false"
+        },
+        {
+          "command": "dockion.openDetails",
+          "when": "false"
+        },
+        {
+          "command": "dockion.logsTerminal",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "dockion",
+      "properties": {
+        "dockion.dockerPath": {
+          "type": "string",
+          "default": "docker",
+          "description": "Path to the docker executable."
+        },
+        "dockion.promptToStartDocker": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer to start Docker when it is not running."
+        },
+        "dockion.terminalLocation": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "panel"
+          ],
+          "default": "editor",
+          "enumDescriptions": [
+            "Open shells and terminal logs as an editor tab beside the details panel.",
+            "Open them in the terminal panel at the bottom."
+          ],
+          "description": "Where to open container shells and terminal logs."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p . && node --test out/test",
+    "brands": "node scripts/generate-brands.mjs",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "package": "vsce package",
+    "icons": "python3 scripts/generate-icons.py"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "devicon": "^2.18.0",
+    "esbuild": "^0.28.2",
+    "simple-icons": "^16.41.0",
+    "typescript": "^5.5.0"
+  },
+  "galleryBanner": {
+    "color": "#EAF0F9",
+    "theme": "light"
+  }
+}
