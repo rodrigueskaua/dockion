@@ -14,3 +14,5 @@ media/brand/**
 images/**
 SECURITY.md
 CONTRIBUTING.md
+*.local.md
+*.vsix
