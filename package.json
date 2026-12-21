@@ -297,13 +297,13 @@
     "icons": "python3 scripts/generate-icons.py"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.90.0",
-    "@vscode/vsce": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
     "devicon": "^2.18.0",
     "esbuild": "^0.28.2",
     "simple-icons": "^16.41.0",
-    "typescript": "^5.5.0"
+    "typescript": "^7.1.2"
   },
   "galleryBanner": {
     "color": "#EAF0F9",
