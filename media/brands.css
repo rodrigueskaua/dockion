@@ -1,5 +1,5 @@
-.ico.b-mysql { background: rgba(255, 255, 255, 0.92); }
-.ico.b-mariadb { background: rgba(255, 255, 255, 0.92); }
+.ico.b-mysql { background: #4479A133; }
+.ico.b-mariadb { background: #00354533; }
 .ico.b-postgres { background: #4169E133; }
 .ico.b-redis { background: #FF443833; }
 .ico.b-mongodb { background: #47A24833; }
@@ -11,7 +11,7 @@
 .ico.b-python { background: #3776AB33; }
 .ico.b-ruby { background: #CC342D33; }
 .ico.b-go { background: #00ADD833; }
-.ico.b-java { background: rgba(255, 255, 255, 0.92); }
+.ico.b-java { background: #00000033; }
 .ico.b-rabbitmq { background: #FF660033; }
 .ico.b-elasticsearch { background: #00557133; }
 .ico.b-kibana { background: #00557133; }
@@ -21,7 +21,7 @@
 .ico.b-grafana { background: #F4680033; }
 .ico.b-prometheus { background: #E6522C33; }
 .ico.b-phpmyadmin { background: #6C78AF33; }
-.ico.b-selenium { background: rgba(255, 255, 255, 0.92); }
+.ico.b-selenium { background: #43B02A33; }
 .ico.b-meilisearch { background: #FF5CAA33; }
 .ico.b-clickhouse { background: #FFCC0133; }
 .ico.b-influxdb { background: #22ADF633; }
@@ -29,15 +29,187 @@
 .ico.b-nuxt { background: #00DC8233; }
 .ico.b-vue { background: #4FC08D33; }
 .ico.b-react { background: #61DAFB33; }
-.ico.b-sqlite { background: rgba(255, 255, 255, 0.92); }
-.ico.b-kafka { background: rgba(255, 255, 255, 0.92); }
+.ico.b-sqlite { background: #003B5733; }
+.ico.b-kafka { background: #231F2033; }
 .ico.b-portainer { background: #13BEF933; }
 .ico.b-wordpress { background: #21759B33; }
 .ico.b-dotnet { background: #512BD433; }
-.ico.b-rust { background: rgba(255, 255, 255, 0.92); }
+.ico.b-rust { background: #00000033; }
 .ico.b-supabase { background: #3FCF8E33; }
 .ico.b-keycloak { background: #4D4D4D33; }
-.ico.b-vault { background: rgba(255, 255, 255, 0.92); }
+.ico.b-vault { background: #FFEC6E33; }
 .ico.b-consul { background: #F24C5333; }
 .ico.b-nats { background: #27AAE133; }
 .ico.b-docker { background: #6172FF33; }
+.ico.b-memcached { background: #28989833; }
+.ico.b-neo4j { background: #4581C333; }
+.ico.b-couchdb { background: #E4252833; }
+.ico.b-mssql { background: #a8182833; }
+.ico.b-bun { background: #00000033; }
+.ico.b-deno { background: #80808033; }
+.ico.b-ubuntu { background: #E9542033; }
+.ico.b-debian { background: #A81D3333; }
+.ico.b-alpine { background: #80808033; }
+.ico.b-jenkins { background: #f8d8b833; }
+.ico.b-gitlab { background: #e8482833; }
+.ico.b-gitea { background: #68982833; }
+.ico.b-sonarqube { background: #4898d833; }
+.ico.b-terraform { background: #5848e833; }
+.ico.b-adminer { background: #18588833; }
+.ico.b-pgadmin { background: #38689833; }
+.ico.b-mailpit { background: #08b88833; }
+.ico.b-haproxy { background: #3878b833; }
+.ico.b-nginxproxymanager { background: #f8a82833; }
+.ico.b-etcd { background: #4898d833; }
+.ico.b-mosquitto { background: #38588833; }
+.ico.b-loki { background: #f8c82833; }
+.ico.b-alertmanager { background: #e8582833; }
+.ico.b-jaeger { background: #68c8e833; }
+.ico.b-typesense { background: #c8f85833; }
+.ico.b-nodered { background: #88080833; }
+.ico.b-n8n { background: #e8487833; }
+.ico.b-ollama { background: #80808033; }
+.ico.b-openwebui { background: #80808033; }
+.ico.b-watchtower { background: #48687833; }
+.ico.b-dozzle { background: #f8b81833; }
+.ico.b-uptimekuma { background: #b8e8c833; }
+.ico.b-vaultwarden { background: #80808033; }
+.ico.b-authentik { background: #f8482833; }
+.ico.b-immich { background: #f8b80833; }
+.ico.b-nextcloud { background: #3888c833; }
+.ico.b-jellyfin { background: #9868c833; }
+.ico.b-plex { background: #e8a80833; }
+.ico.b-homeassistant { background: #18b8f833; }
+.ico.b-sonarr { background: #08c8f833; }
+.ico.b-radarr { background: #f8c83833; }
+.ico.b-qbittorrent { background: #68a8e833; }
+.ico.b-adguardhome { background: #68b87833; }
+.ico.b-pihole { background: #98180833; }
+.ico.b-wireguard { background: #88181833; }
+.ico.b-tailscale { background: #80808033; }
+.ico.b-cloudflared { background: #f8882833; }
+.ico.b-heimdall { background: #80808033; }
+.ico.b-homarr { background: #f8585833; }
+body.vscode-dark .ico.b-mysql,
+body.vscode-dark .ico.b-mariadb,
+body.vscode-dark .ico.b-redis,
+body.vscode-dark .ico.b-ruby,
+body.vscode-dark .ico.b-elasticsearch,
+body.vscode-dark .ico.b-influxdb,
+body.vscode-dark .ico.b-nuxt,
+body.vscode-dark .ico.b-vue,
+body.vscode-dark .ico.b-kafka,
+body.vscode-dark .ico.b-rust,
+body.vscode-dark .ico.b-keycloak,
+body.vscode-dark .ico.b-memcached,
+body.vscode-dark .ico.b-neo4j,
+body.vscode-dark .ico.b-deno,
+body.vscode-dark .ico.b-debian,
+body.vscode-dark .ico.b-alpine,
+body.vscode-dark .ico.b-jenkins,
+body.vscode-dark .ico.b-adminer,
+body.vscode-dark .ico.b-mosquitto,
+body.vscode-dark .ico.b-nodered,
+body.vscode-dark .ico.b-ollama,
+body.vscode-dark .ico.b-openwebui,
+body.vscode-dark .ico.b-vaultwarden,
+body.vscode-dark .ico.b-plex,
+body.vscode-dark .ico.b-sonarr,
+body.vscode-dark .ico.b-radarr,
+body.vscode-dark .ico.b-pihole,
+body.vscode-dark .ico.b-wireguard,
+body.vscode-dark .ico.b-tailscale,
+body.vscode-dark .ico.b-heimdall,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-mysql,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-mariadb,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-redis,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-ruby,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-elasticsearch,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-influxdb,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-nuxt,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-vue,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-kafka,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-rust,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-keycloak,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-memcached,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-neo4j,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-deno,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-debian,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-alpine,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-jenkins,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-adminer,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-mosquitto,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-nodered,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-ollama,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-openwebui,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-vaultwarden,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-plex,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-sonarr,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-radarr,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-pihole,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-wireguard,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-tailscale,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .ico.b-heimdall { background: rgba(255, 255, 255, 0.92); }
+body.vscode-light .ico.b-python,
+body.vscode-light .ico.b-go,
+body.vscode-light .ico.b-elasticsearch,
+body.vscode-light .ico.b-grafana,
+body.vscode-light .ico.b-clickhouse,
+body.vscode-light .ico.b-cassandra,
+body.vscode-light .ico.b-react,
+body.vscode-light .ico.b-portainer,
+body.vscode-light .ico.b-supabase,
+body.vscode-light .ico.b-vault,
+body.vscode-light .ico.b-bun,
+body.vscode-light .ico.b-mailpit,
+body.vscode-light .ico.b-loki,
+body.vscode-light .ico.b-jaeger,
+body.vscode-light .ico.b-dozzle,
+body.vscode-light .ico.b-uptimekuma,
+body.vscode-light .ico.b-homeassistant,
+body.vscode-light .ico.b-sonarr,
+body.vscode-light .ico.b-adguardhome,
+body.vscode-high-contrast-light .ico.b-python,
+body.vscode-high-contrast-light .ico.b-go,
+body.vscode-high-contrast-light .ico.b-elasticsearch,
+body.vscode-high-contrast-light .ico.b-grafana,
+body.vscode-high-contrast-light .ico.b-clickhouse,
+body.vscode-high-contrast-light .ico.b-cassandra,
+body.vscode-high-contrast-light .ico.b-react,
+body.vscode-high-contrast-light .ico.b-portainer,
+body.vscode-high-contrast-light .ico.b-supabase,
+body.vscode-high-contrast-light .ico.b-vault,
+body.vscode-high-contrast-light .ico.b-bun,
+body.vscode-high-contrast-light .ico.b-mailpit,
+body.vscode-high-contrast-light .ico.b-loki,
+body.vscode-high-contrast-light .ico.b-jaeger,
+body.vscode-high-contrast-light .ico.b-dozzle,
+body.vscode-high-contrast-light .ico.b-uptimekuma,
+body.vscode-high-contrast-light .ico.b-homeassistant,
+body.vscode-high-contrast-light .ico.b-sonarr,
+body.vscode-high-contrast-light .ico.b-adguardhome { background: rgba(38, 38, 42, 0.94); }
+.ico.mono b { font-weight: 600; font-size: 14px; line-height: 1; }
+.ico.mono.h0 { background: hsl(10 45% 50% / 0.22); color: hsl(10 70% 74%); }
+body.vscode-light .ico.mono.h0, body.vscode-high-contrast-light .ico.mono.h0 { color: hsl(10 60% 30%); }
+.ico.mono.h1 { background: hsl(40 45% 50% / 0.22); color: hsl(40 70% 74%); }
+body.vscode-light .ico.mono.h1, body.vscode-high-contrast-light .ico.mono.h1 { color: hsl(40 60% 30%); }
+.ico.mono.h2 { background: hsl(70 45% 50% / 0.22); color: hsl(70 70% 74%); }
+body.vscode-light .ico.mono.h2, body.vscode-high-contrast-light .ico.mono.h2 { color: hsl(70 60% 30%); }
+.ico.mono.h3 { background: hsl(100 45% 50% / 0.22); color: hsl(100 70% 74%); }
+body.vscode-light .ico.mono.h3, body.vscode-high-contrast-light .ico.mono.h3 { color: hsl(100 60% 30%); }
+.ico.mono.h4 { background: hsl(130 45% 50% / 0.22); color: hsl(130 70% 74%); }
+body.vscode-light .ico.mono.h4, body.vscode-high-contrast-light .ico.mono.h4 { color: hsl(130 60% 30%); }
+.ico.mono.h5 { background: hsl(160 45% 50% / 0.22); color: hsl(160 70% 74%); }
+body.vscode-light .ico.mono.h5, body.vscode-high-contrast-light .ico.mono.h5 { color: hsl(160 60% 30%); }
+.ico.mono.h6 { background: hsl(190 45% 50% / 0.22); color: hsl(190 70% 74%); }
+body.vscode-light .ico.mono.h6, body.vscode-high-contrast-light .ico.mono.h6 { color: hsl(190 60% 30%); }
+.ico.mono.h7 { background: hsl(220 45% 50% / 0.22); color: hsl(220 70% 74%); }
+body.vscode-light .ico.mono.h7, body.vscode-high-contrast-light .ico.mono.h7 { color: hsl(220 60% 30%); }
+.ico.mono.h8 { background: hsl(250 45% 50% / 0.22); color: hsl(250 70% 74%); }
+body.vscode-light .ico.mono.h8, body.vscode-high-contrast-light .ico.mono.h8 { color: hsl(250 60% 30%); }
+.ico.mono.h9 { background: hsl(280 45% 50% / 0.22); color: hsl(280 70% 74%); }
+body.vscode-light .ico.mono.h9, body.vscode-high-contrast-light .ico.mono.h9 { color: hsl(280 60% 30%); }
+.ico.mono.h10 { background: hsl(310 45% 50% / 0.22); color: hsl(310 70% 74%); }
+body.vscode-light .ico.mono.h10, body.vscode-high-contrast-light .ico.mono.h10 { color: hsl(310 60% 30%); }
+.ico.mono.h11 { background: hsl(340 45% 50% / 0.22); color: hsl(340 70% 74%); }
+body.vscode-light .ico.mono.h11, body.vscode-high-contrast-light .ico.mono.h11 { color: hsl(340 60% 30%); }

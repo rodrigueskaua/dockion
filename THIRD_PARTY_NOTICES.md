@@ -4,7 +4,7 @@ dockion includes the third-party material listed below. It is bundled in the ext
 
 ## devicon
 
-36 of the 43 brand icons come from [devicon](https://github.com/devicons/devicon) (version 2.18.0), licensed under the MIT License.
+42 of the 92 brand icons come from [devicon](https://github.com/devicons/devicon) (version 2.18.0), licensed under the MIT License.
 
 ```
 The MIT License (MIT)
@@ -31,7 +31,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Simple Icons
 
-The other 7 brand icons are generated from the path data of [Simple Icons](https://github.com/simple-icons/simple-icons) (version 16.41.0), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No attribution is required; it is listed here for transparency.
+8 brand icons are generated from the path data of [Simple Icons](https://github.com/simple-icons/simple-icons) (version 16.41.0), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No attribution is required; it is listed here for transparency.
+
+## Dashboard Icons
+
+42 brand icons come from [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (commit `a3b1928`), licensed under the Apache License 2.0. Copyright (c) 2024 Bjorn Lammers, Meier Lukas, Thomas Camlong and Homarr Labs. The full license text is in [licenses/dashboard-icons-LICENSE.txt](licenses/dashboard-icons-LICENSE.txt). The files were optimized and re-centered; their drawing was not changed.
 
 ## Trademarks
 
