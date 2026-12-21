@@ -1,5 +1,6 @@
 # dockion
 
+[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/rodrigueskaua.dockion?style=flat-square&label=marketplace)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
 
@@ -41,13 +42,13 @@ If VS Code cannot find `docker`, set `dockion.dockerPath`.
 
 ## Installation
 
-Download the `.vsix` and install it:
+Search for **dockion** in the Extensions view, or run:
 
 ```
-code --install-extension dockion-0.2.0.vsix
+code --install-extension rodrigueskaua.dockion
 ```
 
-Or open the Extensions view, choose **Install from VSIX...** from the `...` menu and pick the file.
+It is also on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion). To install a specific build, download the `.vsix` from the [releases](https://github.com/rodrigueskaua/dockion/releases) and pick **Install from VSIX...** in the `...` menu of the Extensions view.
 
 ## Usage
 
