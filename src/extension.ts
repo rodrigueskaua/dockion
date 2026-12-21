@@ -7,6 +7,7 @@ import { ContainerNode, Model, ProjectNode } from './model';
 import { DetailsPanel } from './details';
 import { DockerView, ViewMessage } from './view';
 import { setTranslator } from './i18n';
+import { isWebUrl } from './extras';
 
 type Target = ContainerNode | ProjectNode;
 
@@ -164,7 +165,9 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const projectArgs = (node: ProjectNode, ...rest: string[]) => ['compose', '-p', node.name, ...rest];
 
-  const openUrl = (url: string) => vscode.env.openExternal(vscode.Uri.parse(url));
+  const openUrl = (url: string) => {
+    if (isWebUrl(url)) vscode.env.openExternal(vscode.Uri.parse(url));
+  };
 
   const pickUrl = async (node: ContainerNode): Promise<string | undefined> => {
     const urls = webPorts(node.info.ports).map(portUrl);

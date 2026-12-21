@@ -66,3 +66,5 @@ export const withImageUsers = (images: ImageInfo[], containers: ContainerInfo[])
     }).length;
     return { ...image, users };
   });
+
+export const isWebUrl = (value: string): boolean => /^https?:\/\/[^\s]+$/i.test(value);

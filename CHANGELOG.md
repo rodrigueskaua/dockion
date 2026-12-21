@@ -4,6 +4,12 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Security
+
+- `dockion.dockerPath` can only be set in your user settings. A project can no longer choose which program dockion runs through its `.vscode/settings.json`
+- dockion declares that it works in a workspace you have not trusted, since it no longer reads anything from the project
+- Only `http` and `https` addresses are opened from a port chip
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
