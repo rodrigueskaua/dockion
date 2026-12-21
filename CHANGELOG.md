@@ -10,9 +10,19 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 - JSON log lines are colored and tinted by level, and a click opens them as formatted JSON
 - More than 90 logos, including Jenkins, GitLab, Ollama, Mailpit, Nextcloud and Jellyfin
 - Images without a logo get a letter badge instead of the generic whale
+- Read-only **Volumes** and **Images** lists under the containers, with the containers that use each one. Click a name to copy it. Settings `dockion.showVolumes` and `dockion.showImages` hide them
+- A search icon and a clear button in the search boxes, and a button next to the search that opens the dockion settings
+- Icons on the **Info** and **Logs** tabs, and a hover state so they look clickable
 
 ### Changed
 
+- The log toolbar is made of icons: wrap, timestamps and follow sit inside the filter box, and copy, save, clear and terminal sit on the right
+- The details panel uses thin dividers instead of filled cards, and **Stop** is no longer the highlighted button
+- The open-in-browser button shows a link icon instead of a globe
+- A stopped container has a neutral grey dot instead of a red one
+- **Running** and **Stopped** headings have a status dot and a count badge
+- Hover, pressed and selected rows have their own, softer shades
+- In a narrow sidebar the rows drop details step by step instead of overlapping
 - Images are matched by their repository name, so `ubuntu` no longer shows the Node.js logo and `node-exporter` shows Prometheus
 - Logos are centered and sized by how solid they are, and sit a little larger inside the circle
 - Logos with weak contrast get a light or dark plate that follows the theme
