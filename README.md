@@ -1,10 +1,19 @@
-# dockion: Docker containers and Compose in the VS Code sidebar
+<div align="center">
 
-[![Marketplace](https://img.shields.io/badge/marketplace-rodrigueskaua.dockion-0078d4?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
+<img src="media/icon.png" alt="dockion" width="128" height="128">
+
+# dockion
+
+**Docker containers and Compose in the VS Code sidebar**
+
+[![VS Marketplace](https://vsmarketplacebadges.dev/version-short/rodrigueskaua.dockion.svg?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
+[![Open VSX](https://img.shields.io/open-vsx/v/rodrigueskaua/dockion?style=flat-square&label=open%20vsx)](https://open-vsx.org/extension/rodrigueskaua/dockion)
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square&label=license)](LICENSE)
 
 **English** · [Português (Brasil)](https://github.com/rodrigueskaua/dockion/blob/main/README.pt-br.md)
+
+</div>
 
 Your Docker containers in the VS Code sidebar, grouped by Compose project. Works with Docker Desktop, OrbStack, Colima and any setup that has the `docker` CLI.
 
