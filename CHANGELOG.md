@@ -4,6 +4,8 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
 ### Added
 
 - Brazilian Portuguese: the whole interface, the commands and the settings follow the VS Code display language. The README is also available in Portuguese
