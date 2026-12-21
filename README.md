@@ -8,6 +8,8 @@ Your Docker containers in the VS Code sidebar, grouped by Compose project. Works
 
 ![dockion in VS Code: containers grouped by Compose project, a container's live logs, and stopping and starting one from the list](images/demo.gif)
 
+Install it from the Extensions view (search for **dockion**) or run `code --install-extension rodrigueskaua.dockion`.
+
 ## About
 
 I made dockion for the small things I kept opening Docker Desktop for: checking what is running, opening a port, reading a log, starting or stopping a project.
@@ -93,6 +95,10 @@ npm run package
 - A warning when a published port is already used by another project
 - Volumes and images views
 - CPU and memory per container
+
+## Feedback
+
+Found a bug or missing something? [Open an issue](https://github.com/rodrigueskaua/dockion/issues/new/choose). If dockion is useful to you, a [rating on the Marketplace](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion&ssr=false#review-details) helps other people find it.
 
 ## Third-party notices
 
