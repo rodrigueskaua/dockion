@@ -13,8 +13,8 @@ const fold = (id: string, title: string, count: number | undefined, body: string
   `<details class="fold" data-fold="${id}"><summary><span class="fchev"></span><span class="ftitle">${escapeHtml(title)}</span>` +
   `${count === undefined ? '' : `<span class="fcount">${count}</span>`}</summary><div class="fbody">${body}</div></details>`;
 
-const btn = (action: string, label: string, variant = ''): string =>
-  `<button class="act${variant ? ` ${variant}` : ''}" data-act="${action}">${escapeHtml(label)}</button>`;
+const btn = (action: string, label: string, variant = '', disabled = false): string =>
+  `<button class="act${variant ? ` ${variant}` : ''}" data-act="${action}"${disabled ? ' disabled' : ''}>${escapeHtml(label)}</button>`;
 
 export const ago = (value: string, now: number = Date.now()): string => {
   const time = new Date(value).getTime();
@@ -59,14 +59,14 @@ export const renderShell = (): string =>
   `<div id="logwrap"><div id="log" role="log" tabindex="0"></div><button id="jump" hidden>Jump to latest</button></div>` +
   `</section>`;
 
-export const renderDetails = (details: Details, status: string, brandUrl: (brand: string) => string, now: number = Date.now()): RenderedDetails => {
+export const renderDetails = (details: Details, status: string, brandUrl: (brand: string) => string, now: number = Date.now(), busy = false): RenderedDetails => {
   const running = details.state === 'running';
   const brand = brandFor(details.image);
   const web = webPorts(details.ports);
   const header =
-    `<div class="dhead"><span class="ico b-${brand}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
-    `<div class="dtitle"><div class="dname">${escapeHtml(details.name)}</div><div class="dsub">${escapeHtml(status)}</div></div>` +
-    `<div class="dacts">${[running ? btn('stop', 'Stop', 'primary') : btn('start', 'Start', 'primary'), running ? btn('restart', 'Restart') : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
+    `<div class="dhead"${busy ? ' aria-busy="true"' : ''}><span class="ico b-${brand}${busy ? ' pending' : ''}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
+    `<div class="dtitle"><div class="dname">${escapeHtml(details.name)}</div><div class="dsub">${busy ? 'Working' : escapeHtml(status)}</div></div>` +
+    `<div class="dacts">${[running ? btn('stop', 'Stop', 'primary', busy) : btn('start', 'Start', 'primary', busy), running ? btn('restart', 'Restart', '', busy) : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
   const links = web.map((port) => `<a class="link" data-url="${escapeHtml(portUrl(port))}">${escapeHtml(portUrl(port).replace(/^https?:\/\//, ''))}</a>`).join(' ');
   const ips = details.networks.filter((network) => network.ip);
   const overview =

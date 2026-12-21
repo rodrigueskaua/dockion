@@ -94,7 +94,7 @@ export class DetailsPanel {
     try {
       const raw = JSON.parse(await run(['inspect', id]))[0];
       panel.title = info.service ?? info.name;
-      const rendered = renderDetails(parseInspect(raw), info.status, (brand) => `${this.brandBase}/${brand}.svg`);
+      const rendered = renderDetails(parseInspect(raw), info.status, (brand) => `${this.brandBase}/${brand}.svg`, Date.now(), this.model.isBusy(id));
       panel.webview.postMessage({ type: 'render', head: rendered.head, info: rendered.info });
       if (this.tab === 'logs' && !this.logs && (info.state === 'running' || !this.logsDone)) this.startLogs();
     } catch (error) {

@@ -20,3 +20,28 @@ for (const file of ['view.css', 'details.css']) {
     assert.deepEqual(leftovers, []);
   });
 }
+
+for (const file of ['view.css', 'details.css']) {
+  const css = () => readFileSync(join(__dirname, '..', '..', 'media', file), 'utf8');
+
+  test(`${file} never transitions every property`, () => {
+    assert.doesNotMatch(css(), /transition:\s*all\b|transition-property:\s*all\b/);
+  });
+
+  test(`${file} turns animation off for reduced motion`, () => {
+    const block = css().match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*$/)?.[0] ?? '';
+    assert.match(block, /animation:\s*none\s*!important/);
+    assert.match(block, /transition:\s*none\s*!important/);
+  });
+
+  test(`${file} animates only opacity and transform`, () => {
+    const frames = [...css().matchAll(/@keyframes [\w-]+\s*\{([\s\S]*?\}\s*)\}/g)].map((match) => match[1]);
+    for (const body of frames) {
+      const properties = [...body.matchAll(/([a-z-]+)\s*:/g)].map((match) => match[1]);
+      assert.deepEqual(
+        properties.filter((name) => name !== 'opacity' && name !== 'transform'),
+        [],
+      );
+    }
+  });
+}

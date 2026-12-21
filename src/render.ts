@@ -24,7 +24,7 @@ export type BrandUrl = (brand: string) => string;
 
 const slot = (content = ''): string => (content ? content : '<span class="slot"></span>');
 
-const containerRow = (info: ContainerInfo, brandUrl: BrandUrl): string => {
+const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): string => {
   const running = info.state === 'running';
   const web = webPorts(info.ports);
   const chips = running
@@ -37,7 +37,7 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl): string => {
   ].join('');
   const brand = brandFor(info.image, info.service);
   return (
-    `<div class="row container${running ? '' : ' stopped'}" tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
+    `<div class="row container${running ? '' : ' stopped'}${busy ? ' pending' : ''}"${busy ? ' aria-busy="true"' : ''} tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
     `<span class="ico b-${brand}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
     `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span></span>` +
     `<span class="acts">${buttons}</span>` +
@@ -45,8 +45,9 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl): string => {
   );
 };
 
-const projectBlock = (project: ProjectNode, brandUrl: BrandUrl): string => {
+const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySet<string>): string => {
   const up = project.running > 0;
+  const pending = busy.has(`project:${project.name}`);
   const buttons = project.isCompose
     ? [
         slot(),
@@ -56,19 +57,19 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl): string => {
     : '';
   return (
     `<div class="project${up ? '' : ' idle'}" data-name="${escapeHtml(project.name)}" data-default="${up ? 'open' : 'closed'}">` +
-    `<div class="row phead" tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
+    `<div class="row phead${pending ? ' pending' : ''}"${pending ? ' aria-busy="true"' : ''} tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
     `<span class="chev">${glyphs.chevron}</span>` +
     `<span class="pico">${projectSvg()}</span>` +
     `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>` +
-    `<div class="children">${project.containers.map((container) => containerRow(container, brandUrl)).join('')}</div>` +
+    `<div class="children">${project.containers.map((container) => containerRow(container, brandUrl, busy.has(container.id))).join('')}</div>` +
     `</div>`
   );
 };
 
-const section = (label: string, projects: ProjectNode[], brandUrl: BrandUrl): string =>
-  projects.length === 0 ? '' : `<div class="sec">${label}<span>${projects.length}</span></div>${projects.map((project) => projectBlock(project, brandUrl)).join('')}`;
+const section = (label: string, projects: ProjectNode[], brandUrl: BrandUrl, busy: ReadonlySet<string>): string =>
+  projects.length === 0 ? '' : `<div class="sec">${label}<span>${projects.length}</span></div>${projects.map((project) => projectBlock(project, brandUrl, busy)).join('')}`;
 
 const message = (title: string, text: string, buttons: Array<[string, string]> = []): string =>
   `<div class="empty"><div class="etitle">${escapeHtml(title)}</div><div class="etext">${escapeHtml(text)}</div>` +
@@ -90,6 +91,6 @@ export const renderBody = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
   if (snapshot.total === 0) {
     return message('No containers yet', 'Run docker compose up in a project and it will show up here.');
   }
-  const body = section('Running', snapshot.running, brandUrl) + section('Stopped', snapshot.stopped, brandUrl);
+  const body = section('Running', snapshot.running, brandUrl, snapshot.busy) + section('Stopped', snapshot.stopped, brandUrl, snapshot.busy);
   return body || message('No matches', `Nothing matches "${snapshot.filter}".`);
 };

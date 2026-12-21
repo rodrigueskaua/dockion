@@ -36,4 +36,5 @@ export interface Snapshot {
   filter: string;
   running: ProjectNode[];
   stopped: ProjectNode[];
+  busy: ReadonlySet<string>;
 }

@@ -27,6 +27,7 @@ const snapshot = (overrides: Partial<Snapshot>): Snapshot => ({
   filter: '',
   running: [],
   stopped: [],
+  busy: new Set<string>(),
   ...overrides,
 });
 
@@ -66,4 +67,17 @@ test('uses a colored brand image and tint class', () => {
   const html = renderBody(snapshot({ running: [new ProjectNode('backend', [info({})])] }), brandUrl);
   assert.match(html, /class="ico b-redis"/);
   assert.match(html, /src="brands\/redis.svg"/);
+});
+
+test('marks busy containers and projects as pending', () => {
+  const project = new ProjectNode('backend', [info({ id: 'abc' }), info({ id: 'def', name: 'backend-db-1', service: 'db' })]);
+  const html = renderBody(snapshot({ running: [project], busy: new Set(['abc', 'project:backend']) }), brandUrl);
+  assert.equal(html.match(/ pending"/g)?.length, 2);
+  assert.equal(html.match(/aria-busy="true"/g)?.length, 2);
+  assert.match(html, /data-id="backend"/);
+});
+
+test('rows are not pending when nothing is busy', () => {
+  const html = renderBody(snapshot({ running: [new ProjectNode('backend', [info({})])] }), brandUrl);
+  assert.doesNotMatch(html, /pending|aria-busy/);
 });

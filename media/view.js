@@ -7,6 +7,8 @@
   const closed = new Set(saved.closed || []);
   let selected = saved.selected || '';
   let timer;
+  let entered = false;
+  const states = new Map();
 
   const persist = () => vscode.setState({ open: [...open], closed: [...closed], selected, filter: search.value });
 
@@ -22,12 +24,33 @@
     root.querySelectorAll('.container').forEach((row) => row.classList.toggle('selected', row.dataset.id === selected));
   };
 
+  const index = (rows) => rows.forEach((row, position) => row.style.setProperty('--i', Math.min(position, 6)));
+
+  const stamp = () => {
+    const offset = `-${Math.round(performance.now() % 900)}ms`;
+    root.querySelectorAll('.pending .ico, .pending .pico').forEach((element) => element.style.setProperty('--spin-offset', offset));
+  };
+
   search.value = saved.filter || '';
 
   window.addEventListener('message', (event) => {
     if (event.data.type === 'render') {
+      const previous = new Map(states);
       root.innerHTML = event.data.html;
       apply();
+      index([...root.querySelectorAll('.row')]);
+      states.clear();
+      root.querySelectorAll('.container').forEach((row) => {
+        const state = row.querySelector('.dot.up') ? 'up' : 'down';
+        states.set(row.dataset.id, state);
+        if (entered && previous.has(row.dataset.id) && previous.get(row.dataset.id) !== state) row.classList.add('changed');
+      });
+      if (!entered && root.querySelector('.row')) {
+        entered = true;
+        root.classList.add('enter');
+        setTimeout(() => root.classList.remove('enter'), 700);
+      }
+      stamp();
     }
   });
 
@@ -69,6 +92,11 @@
       }
       apply();
       persist();
+      if (isOpen(project)) {
+        index([...project.querySelectorAll('.children .row')]);
+        project.classList.add('opening');
+        setTimeout(() => project.classList.remove('opening'), 700);
+      }
     }
   });
 
