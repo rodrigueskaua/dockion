@@ -2,6 +2,8 @@
   const vscode = acquireVsCodeApi();
   const root = document.getElementById('root');
   const search = document.getElementById('search');
+  const i18n = JSON.parse(document.body.dataset.i18n || '{}');
+  const usageTitle = (memory, cpu) => (i18n.usage || 'Memory {0}, CPU {1}').replace('{0}', memory).replace('{1}', cpu);
   const saved = vscode.getState() || {};
   const open = new Set(saved.open || []);
   const closed = new Set(saved.closed || []);
@@ -49,7 +51,7 @@
     stat.querySelector('.cpu').textContent = value.cpu;
     stat.querySelector('.meter').style.setProperty('--w', `${value.level}%`);
     stat.dataset.load = value.level >= 85 ? 'high' : value.level >= 60 ? 'mid' : 'low';
-    stat.title = `Memory ${value.memory}, CPU ${value.cpu}`;
+    stat.title = usageTitle(value.memory, value.cpu);
   };
 
   const applyUsage = () => {

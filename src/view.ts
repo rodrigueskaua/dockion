@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { Model } from './model';
-import { glyph, renderBody } from './render';
+import { escapeHtml, glyph, renderBody, viewStrings } from './render';
+import { t } from './i18n';
 
 const searchIcon = glyph('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>');
 const closeIcon = glyph('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 14);
@@ -52,7 +53,7 @@ export class DockerView implements vscode.WebviewViewProvider {
       `<!DOCTYPE html><html><head><meta charset="UTF-8">` +
       `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${nonce}'; img-src ${view.webview.cspSource} data:;">` +
       `<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="${brandsCss}"></head>` +
-      `<body><div class="bar"><div class="find"><span class="mag" aria-hidden="true">${searchIcon}</span><input id="search" type="text" placeholder="Search containers" spellcheck="false" aria-label="Search containers"><button class="clear" id="clear" title="Clear search" aria-label="Clear search">${closeIcon}</button></div><button id="gear" title="Choose what to show" aria-label="Choose what to show">${gearIcon}</button>` +
+      `<body data-i18n="${escapeHtml(JSON.stringify(viewStrings()))}"><div class="bar"><div class="find"><span class="mag" aria-hidden="true">${searchIcon}</span><input id="search" type="text" placeholder="${escapeHtml(t('Search containers'))}" spellcheck="false" aria-label="${escapeHtml(t('Search containers'))}"><button class="clear" id="clear" title="${escapeHtml(t('Clear search'))}" aria-label="${escapeHtml(t('Clear search'))}">${closeIcon}</button></div><button id="gear" title="${escapeHtml(t('Choose what to show'))}" aria-label="${escapeHtml(t('Choose what to show'))}">${gearIcon}</button>` +
       `</div>` +
       `<div id="root"></div><script nonce="${nonce}" src="${js}"></script></body></html>`;
     view.webview.onDidReceiveMessage((message: ViewMessage) => {

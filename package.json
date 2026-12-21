@@ -1,7 +1,7 @@
 {
   "name": "dockion",
-  "displayName": "dockion - Docker Containers & Compose",
-  "description": "Docker containers and Compose projects in the sidebar: start, stop, ports, logs and details. Works with Docker Desktop, OrbStack and Colima.",
+  "displayName": "%displayName%",
+  "description": "%description%",
   "version": "0.2.1",
   "publisher": "rodrigueskaua",
   "icon": "media/icon.png",
@@ -58,119 +58,119 @@
     "commands": [
       {
         "command": "dockion.refresh",
-        "title": "Refresh",
+        "title": "%command.refresh.title%",
         "category": "dockion",
         "icon": "$(refresh)"
       },
       {
         "command": "dockion.startDocker",
-        "title": "Start Docker",
+        "title": "%command.startDocker.title%",
         "category": "dockion",
         "icon": "$(play-circle)"
       },
       {
         "command": "dockion.start",
-        "title": "Start",
+        "title": "%command.start.title%",
         "category": "dockion",
         "icon": "$(play)"
       },
       {
         "command": "dockion.stop",
-        "title": "Stop",
+        "title": "%command.stop.title%",
         "category": "dockion",
         "icon": "$(debug-stop)"
       },
       {
         "command": "dockion.restart",
-        "title": "Restart",
+        "title": "%command.restart.title%",
         "category": "dockion",
         "icon": "$(debug-restart)"
       },
       {
         "command": "dockion.logs",
-        "title": "Show Logs",
+        "title": "%command.logs.title%",
         "category": "dockion",
         "icon": "$(output)"
       },
       {
         "command": "dockion.logsTerminal",
-        "title": "Show Logs in Terminal",
+        "title": "%command.logsTerminal.title%",
         "category": "dockion"
       },
       {
         "command": "dockion.shell",
-        "title": "Open Shell",
+        "title": "%command.shell.title%",
         "category": "dockion",
         "icon": "$(terminal)"
       },
       {
         "command": "dockion.openBrowser",
-        "title": "Open in Browser",
+        "title": "%command.openBrowser.title%",
         "category": "dockion",
         "icon": "$(globe)"
       },
       {
         "command": "dockion.copyUrl",
-        "title": "Copy URL",
+        "title": "%command.copyUrl.title%",
         "category": "dockion",
         "icon": "$(link)"
       },
       {
         "command": "dockion.copyId",
-        "title": "Copy Container ID",
+        "title": "%command.copyId.title%",
         "category": "dockion",
         "icon": "$(copy)"
       },
       {
         "command": "dockion.inspect",
-        "title": "Inspect",
+        "title": "%command.inspect.title%",
         "category": "dockion",
         "icon": "$(json)"
       },
       {
         "command": "dockion.projectUp",
-        "title": "Compose Up",
+        "title": "%command.projectUp.title%",
         "category": "dockion",
         "icon": "$(play)"
       },
       {
         "command": "dockion.projectStop",
-        "title": "Compose Stop",
+        "title": "%command.projectStop.title%",
         "category": "dockion",
         "icon": "$(debug-stop)"
       },
       {
         "command": "dockion.projectRestart",
-        "title": "Compose Restart",
+        "title": "%command.projectRestart.title%",
         "category": "dockion",
         "icon": "$(debug-restart)"
       },
       {
         "command": "dockion.openComposeFile",
-        "title": "Open Compose File",
+        "title": "%command.openComposeFile.title%",
         "category": "dockion",
         "icon": "$(file-code)"
       },
       {
         "command": "dockion.openProjectFolder",
-        "title": "Open Project Folder",
+        "title": "%command.openProjectFolder.title%",
         "category": "dockion",
         "icon": "$(folder-opened)"
       },
       {
         "command": "dockion.revealProject",
-        "title": "Reveal in Finder",
+        "title": "%command.revealProject.title%",
         "category": "dockion",
         "icon": "$(folder)"
       },
       {
         "command": "dockion.openUrl",
-        "title": "Open URL",
+        "title": "%command.openUrl.title%",
         "category": "dockion"
       },
       {
         "command": "dockion.openDetails",
-        "title": "Show Details",
+        "title": "%command.openDetails.title%",
         "category": "dockion",
         "icon": "$(info)"
       }
@@ -264,27 +264,27 @@
         "dockion.dockerPath": {
           "type": "string",
           "default": "docker",
-          "description": "Path to the docker executable."
+          "description": "%config.dockerPath.description%"
         },
         "dockion.promptToStartDocker": {
           "type": "boolean",
           "default": true,
-          "description": "Offer to start Docker when it is not running."
+          "description": "%config.promptToStartDocker.description%"
         },
         "dockion.showUsage": {
           "type": "boolean",
           "default": true,
-          "description": "Show CPU and memory use for running containers and for each project. While the view is open, dockion asks Docker for these numbers every few seconds."
+          "description": "%config.showUsage.description%"
         },
         "dockion.showVolumes": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Volumes section in the sidebar. It is read-only and only asks Docker for the list when you open it."
+          "description": "%config.showVolumes.description%"
         },
         "dockion.showImages": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Images section in the sidebar. It is read-only and only asks Docker for the list when you open it."
+          "description": "%config.showImages.description%"
         },
         "dockion.terminalLocation": {
           "type": "string",
@@ -294,10 +294,10 @@
           ],
           "default": "editor",
           "enumDescriptions": [
-            "Open shells and terminal logs as an editor tab beside the details panel.",
-            "Open them in the terminal panel at the bottom."
+            "%config.terminalLocation.enum0%",
+            "%config.terminalLocation.enum1%"
           ],
-          "description": "Where to open container shells and terminal logs."
+          "description": "%config.terminalLocation.description%"
         }
       }
     }
@@ -321,5 +321,6 @@
   "galleryBanner": {
     "color": "#EAF0F9",
     "theme": "light"
-  }
+  },
+  "l10n": "./l10n"
 }
