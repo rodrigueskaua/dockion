@@ -1,6 +1,6 @@
 {
   "displayName": "dockion - Docker Containers & Compose",
-  "description": "Docker containers and Compose projects in the sidebar: start, stop, ports, logs and details. Works with Docker Desktop, OrbStack and Colima.",
+  "description": "Docker containers and Compose projects in the sidebar: start, stop, ports, logs, CPU and memory, volumes and images. Works with Docker Desktop, OrbStack and Colima.",
   "command.refresh.title": "Refresh",
   "command.startDocker.title": "Start Docker",
   "command.start.title": "Start",
