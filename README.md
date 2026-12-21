@@ -6,7 +6,7 @@
 
 Your Docker containers in the VS Code sidebar, grouped by Compose project. Works with Docker Desktop, OrbStack, Colima and any setup that has the `docker` CLI.
 
-![Containers grouped by Compose project in the sidebar, with the details of one container open](images/overview-dark.png)
+![dockion in VS Code: containers grouped by Compose project, a container's live logs, and stopping and starting one from the list](images/demo.gif)
 
 ## About
 
