@@ -1,10 +1,10 @@
-# dockion
+# dockion: Docker containers and Compose in the VS Code sidebar
 
 [![Marketplace](https://img.shields.io/badge/marketplace-rodrigueskaua.dockion-0078d4?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
 
-Your Docker containers in the VS Code sidebar, grouped by Compose project.
+Your Docker containers in the VS Code sidebar, grouped by Compose project. Works with Docker Desktop, OrbStack, Colima and any setup that has the `docker` CLI.
 
 ![Containers grouped by Compose project in the sidebar, with the details of one container open](images/overview-dark.png)
 

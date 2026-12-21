@@ -1,7 +1,7 @@
 {
   "name": "dockion",
-  "displayName": "dockion - Docker & Compose",
-  "description": "Manage Docker containers grouped by Compose project: status, ports, logs and details in the sidebar. Works with OrbStack, Docker Desktop and Colima.",
+  "displayName": "dockion - Docker Containers & Compose",
+  "description": "Docker containers and Compose projects in the sidebar: start, stop, ports, logs and details. Works with Docker Desktop, OrbStack and Colima.",
   "version": "0.2.0",
   "publisher": "rodrigueskaua",
   "icon": "media/icon.png",
@@ -25,11 +25,12 @@
   ],
   "keywords": [
     "docker",
-    "compose",
+    "docker compose",
     "containers",
+    "compose",
     "orbstack",
-    "colima",
     "docker desktop",
+    "colima",
     "logs",
     "devops"
   ],
