@@ -2,6 +2,15 @@
 
 All notable changes to dockion are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.1] - 2026-12-21
+
+### Changed
+
+- New store name, description and keywords, so dockion shows up when searching for Docker containers and Compose
+- The store icon is the mark alone, without the white tile
+- The README opens with a short demo and an install command
+- Questions and answers on the Marketplace now go to the GitHub issues
+
 ## [0.2.0] - 2026-12-21
 
 First public release.
