@@ -26,13 +26,19 @@
   "keywords": [
     "docker",
     "docker compose",
+    "docker-compose",
+    "container",
     "containers",
     "compose",
     "orbstack",
     "docker desktop",
     "colima",
     "logs",
-    "devops"
+    "docker logs",
+    "devops",
+    "sidebar",
+    "tools",
+    "multi-root ready"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
