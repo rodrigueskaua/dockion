@@ -1,6 +1,6 @@
 # dockion
 
-[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/rodrigueskaua.dockion?style=flat-square&label=marketplace)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
+[![Marketplace](https://img.shields.io/badge/marketplace-rodrigueskaua.dockion-0078d4?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
 
