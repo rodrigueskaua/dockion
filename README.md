@@ -19,7 +19,7 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 ## Features
 
 - Containers grouped by Compose project, with **Running** and **Stopped** sections and a search box
-- A brand icon for each image (MySQL, Redis, Node.js, PHP, PostgreSQL and more) and a green or red status dot
+- A logo for each image (more than 90, from MySQL and Redis to Jenkins and Ollama), a letter badge for images without one, and a green or red status dot
 - Published ports as chips: click one to open it in the browser
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
@@ -102,7 +102,7 @@ Found a bug or missing something? [Open an issue](https://github.com/rodrigueska
 
 ## Third-party notices
 
-The brand icons come from [devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). The names and logos belong to their respective owners. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The brand icons come from [devicon](https://github.com/devicons/devicon) (MIT), [Simple Icons](https://simpleicons.org) (CC0) and [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (Apache-2.0). The names and logos belong to their respective owners. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
