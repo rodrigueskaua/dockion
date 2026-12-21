@@ -101,6 +101,56 @@
     return '';
   };
 
+  const jsonLevel = (data) => {
+    const value = String(data.level ?? data.severity ?? data.lvl ?? '').toLowerCase();
+    if (/^(error|err|fatal|critical|panic|emerg|alert)$/.test(value)) return 'lv-error';
+    if (/^(warn|warning)$/.test(value)) return 'lv-warn';
+    return '';
+  };
+
+  const parseJson = (body) => {
+    const text = body.trim();
+    if (text.length < 2 || text[0] !== '{' || text[text.length - 1] !== '}') return undefined;
+    try {
+      const value = JSON.parse(text);
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
+  const token = (parent, kind, text) => {
+    const span = document.createElement('span');
+    span.className = kind;
+    span.textContent = text;
+    parent.appendChild(span);
+  };
+
+  const writeJson = (value, target, pretty, depth) => {
+    if (value === null) return token(target, 'jb', 'null');
+    if (typeof value === 'string') return token(target, 'js', JSON.stringify(value));
+    if (typeof value === 'number') return token(target, 'jn', String(value));
+    if (typeof value === 'boolean') return token(target, 'jb', String(value));
+    const list = Array.isArray(value);
+    const items = list ? value.map((item) => [null, item]) : Object.entries(value);
+    const [open, close] = list ? ['[', ']'] : ['{', '}'];
+    if (items.length === 0) return token(target, 'jp', open + close);
+    if (!pretty && depth >= 3) return token(target, 'jp', `${open}…${close}`);
+    const indent = (level) => '\n' + '  '.repeat(level);
+    token(target, 'jp', open + (pretty ? indent(depth + 1) : ' '));
+    items.forEach(([key, item], position) => {
+      if (position > 0) token(target, 'jp', pretty ? ',' + indent(depth + 1) : ', ');
+      if (key !== null) {
+        token(target, 'jk', JSON.stringify(key));
+        token(target, 'jp', ': ');
+      }
+      writeJson(item, target, pretty, depth + 1);
+    });
+    token(target, 'jp', (pretty ? indent(depth) : ' ') + close);
+  };
+
+  const jsonLines = new WeakMap();
+
   const makeLine = (raw) => {
     const el = document.createElement('div');
     el.className = 'line';
@@ -117,9 +167,19 @@
     }
     const text = document.createElement('span');
     text.className = 'msg';
-    const plain = ansi(body, text);
+    const data = parseJson(body);
+    let plain;
+    if (data) {
+      plain = body;
+      writeJson(data, text, false, 0);
+      el.classList.add('json');
+      el.title = 'Click to expand';
+      jsonLines.set(el, { data, text });
+    } else {
+      plain = ansi(body, text);
+    }
     el.appendChild(text);
-    const lv = level(plain);
+    const lv = data ? jsonLevel(data) : level(plain);
     if (lv) el.classList.add(lv);
     const full = (stamp ? stamp[1] + ' ' : '') + plain;
     const entry = { el, plain: plain.toLowerCase(), full };
@@ -223,6 +283,13 @@
     jump.hidden = true;
   });
 
+  filterInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || filterInput.value === '') return;
+    event.preventDefault();
+    filterInput.value = '';
+    filterInput.dispatchEvent(new Event('input'));
+  });
+
   filterInput.addEventListener('input', () => {
     filter = filterInput.value.trim().toLowerCase();
     for (const entry of entries) entry.el.hidden = filter !== '' && !entry.plain.includes(filter);
@@ -257,6 +324,12 @@
       vscode.postMessage({ type: 'tab', tab });
       return;
     }
+    if (target.closest('[data-clearfilter]')) {
+      filterInput.value = '';
+      filterInput.dispatchEvent(new Event('input'));
+      filterInput.focus();
+      return;
+    }
     const toggle = target.closest('[data-toggle]');
     if (toggle) {
       const key = toggle.dataset.toggle;
@@ -267,6 +340,16 @@
         scrollToEnd();
         jump.hidden = true;
       }
+      return;
+    }
+    const jsonLine = target.closest('.line.json');
+    if (jsonLine && !window.getSelection().toString()) {
+      const view = jsonLines.get(jsonLine);
+      const pretty = !view.text.classList.contains('pretty');
+      view.text.classList.toggle('pretty', pretty);
+      view.text.textContent = '';
+      writeJson(view.data, view.text, pretty, 0);
+      jsonLine.title = pretty ? 'Click to collapse' : 'Click to expand';
       return;
     }
     const logAction = target.closest('[data-logact]');

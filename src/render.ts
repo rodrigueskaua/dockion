@@ -1,3 +1,4 @@
+import { imageName, LIST_LIMIT, volumeLabel, type ImageInfo, type VolumeInfo } from './extras';
 import { iconClass, iconFor, projectSvg, type Icon } from './icons';
 import { ContainerInfo, portUrl, webPorts } from './parse';
 import { ProjectNode, Snapshot } from './nodes';
@@ -5,16 +6,18 @@ import { ProjectNode, Snapshot } from './nodes';
 export const escapeHtml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-const glyph = (path: string): string =>
-  `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+export const glyph = (path: string, size = 16): string =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 
 const glyphs = {
   play: glyph('<polygon points="7 4 19 12 7 20 7 4"/>'),
   stop: glyph('<rect x="5" y="5" width="14" height="14" rx="3"/>'),
-  globe: glyph('<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5Z"/>'),
+  open: glyph('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
   terminal: glyph('<path d="m4 17 6-5-6-5"/><path d="M12 19h8"/>'),
   more: glyph('<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>'),
   chevron: glyph('<path d="m9 6 6 6-6 6"/>'),
+  image: glyph('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>', 16),
+  volume: glyph('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', 18),
 };
 
 const button = (action: string, label: string, icon: string, secondary = false): string =>
@@ -34,7 +37,7 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): s
     ? web.map((port) => `<a class="chip" data-url="${escapeHtml(portUrl(port))}" title="${escapeHtml(portUrl(port))}">:${port.host}</a>`).join('')
     : '';
   const buttons = [
-    slot(running && web.length > 0 ? button('openBrowser', 'Open in browser', glyphs.globe) : ''),
+    slot(running && web.length > 0 ? button('openBrowser', 'Open in browser', glyphs.open) : ''),
     slot(running ? button('stop', 'Stop', glyphs.stop) : button('start', 'Start', glyphs.play)),
     slot(button('more', 'More', glyphs.more, true)),
   ].join('');
@@ -42,7 +45,7 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): s
   return (
     `<div class="row container${running ? '' : ' stopped'}${busy ? ' pending' : ''}"${busy ? ' aria-busy="true"' : ''} tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
     `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
-    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span></span>` +
+    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span>${running ? '<span class="stat"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span>' : '<span class="state">Stopped</span>'}</span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>`
   );
@@ -63,7 +66,7 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
     `<div class="row phead${pending ? ' pending' : ''}"${pending ? ' aria-busy="true"' : ''} tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
     `<span class="chev">${glyphs.chevron}</span>` +
     `<span class="pico">${projectSvg()}</span>` +
-    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span></span>` +
+    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span><span class="stat total"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>` +
     `<div class="children">${project.containers.map((container) => containerRow(container, brandUrl, busy.has(container.id))).join('')}</div>` +
@@ -71,8 +74,56 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
   );
 };
 
-const section = (label: string, projects: ProjectNode[], brandUrl: BrandUrl, busy: ReadonlySet<string>): string =>
-  projects.length === 0 ? '' : `<div class="sec">${label}<span>${projects.length}</span></div>${projects.map((project) => projectBlock(project, brandUrl, busy)).join('')}`;
+const section = (label: string, state: 'up' | 'down', projects: ProjectNode[], brandUrl: BrandUrl, busy: ReadonlySet<string>): string =>
+  projects.length === 0 ? '' : `<div class="sec ${state}"><i class="sdot"></i>${label}<span class="n">${projects.length}</span></div>${projects.map((project) => projectBlock(project, brandUrl, busy)).join('')}`;
+
+const copyRow = (kind: string, value: string, icon: string, name: string, sub: string, meta = ''): string =>
+  `<div class="row xrow" tabindex="0" data-kind="${kind}" data-copy="${escapeHtml(value)}" title="Copy name">` +
+  `${icon}<span class="txt"><span class="name">${escapeHtml(name)}</span><span class="sub">${escapeHtml(sub)}</span></span>${meta ? `<span class="meta">${meta}</span>` : ''}</div>`;
+
+const usedPill = '<span class="used">In use</span>';
+
+const volumeRow = (volume: VolumeInfo): string =>
+  copyRow(
+    'volume',
+    volume.name,
+    `<span class="ico plain">${glyphs.volume}</span>`,
+    volumeLabel(volume.name),
+    volume.users.length > 0 ? volume.users.join(', ') : 'Not used',
+    volume.users.length > 0 ? usedPill : '',
+  );
+
+const imageRow = (image: ImageInfo, brandUrl: BrandUrl): string => {
+  const name = imageName(image);
+  const icon = iconFor(image.repository === '<none>' ? '' : image.repository);
+  const meta = `${image.size ? `<span class="size">${escapeHtml(image.size)}</span>` : ''}${image.users > 0 ? usedPill : ''}`;
+  return copyRow('image', name, `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}</span>`, name, image.created, meta);
+};
+
+const panel = (kind: string, loaded: boolean, rows: string[]): string => {
+  const shown = rows.slice(0, LIST_LIMIT).join('');
+  const more = rows.length > LIST_LIMIT ? `<div class="xempty">and ${rows.length - LIST_LIMIT} more, use the search to narrow down</div>` : '';
+  const empty = loaded && rows.length === 0 ? '<div class="xempty">Nothing here</div>' : '';
+  return `<div class="xpanel" data-extra="${kind}" hidden>${shown}${more}${empty}</div>`;
+};
+
+const tab = (kind: string, label: string, icon: string, loaded: boolean, count: number): string =>
+  `<button class="xtab" data-extra="${kind}" aria-expanded="false">${icon}<span class="xlabel">${label}</span>${loaded ? `<span class="xcount">${count}</span>` : ''}</button>`;
+
+const extrasHtml = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
+  const volumes = snapshot.shown.has('volumes');
+  const images = snapshot.shown.has('images');
+  if (!volumes && !images) return '';
+  return (
+    `<div class="xwrap"><div class="xtabs">` +
+    (volumes ? tab('volumes', 'Volumes', glyphs.volume, snapshot.extras.has('volumes'), snapshot.volumes.length) : '') +
+    (images ? tab('images', 'Images', glyphs.image, snapshot.extras.has('images'), snapshot.images.length) : '') +
+    `</div>` +
+    (volumes ? panel('volumes', snapshot.extras.has('volumes'), snapshot.volumes.map(volumeRow)) : '') +
+    (images ? panel('images', snapshot.extras.has('images'), snapshot.images.map((image) => imageRow(image, brandUrl))) : '') +
+    `</div>`
+  );
+};
 
 const message = (title: string, text: string, buttons: Array<[string, string]> = []): string =>
   `<div class="empty"><div class="etitle">${escapeHtml(title)}</div><div class="etext">${escapeHtml(text)}</div>` +
@@ -91,9 +142,11 @@ export const renderBody = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
   if (snapshot.failure === 'other') {
     return message('Docker returned an error', snapshot.failureMessage ?? '', [['refresh', 'Try again']]);
   }
+  const tail = extrasHtml(snapshot, brandUrl);
   if (snapshot.total === 0) {
-    return message('No containers yet', 'Run docker compose up in a project and it will show up here.');
+    return message('No containers yet', 'Run docker compose up in a project and it will show up here.') + tail;
   }
-  const body = section('Running', snapshot.running, brandUrl, snapshot.busy) + section('Stopped', snapshot.stopped, brandUrl, snapshot.busy);
-  return body || message('No matches', `Nothing matches "${snapshot.filter}".`);
+  const body = section('Running', 'up', snapshot.running, brandUrl, snapshot.busy) + section('Stopped', 'down', snapshot.stopped, brandUrl, snapshot.busy);
+  const hasRows = snapshot.volumes.length + snapshot.images.length > 0;
+  return (body || (hasRows ? '' : message('No matches', `Nothing matches "${snapshot.filter}".`))) + tail;
 };
