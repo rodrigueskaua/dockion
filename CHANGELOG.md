@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to dockion are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.2.0] - 2026-12-21
+
+First public release.
+
+### Added
+
+- Sidebar view with containers grouped by Compose project, **Running** and **Stopped** sections and a search box
+- Brand icon for each image and a green or red status dot
+- Published ports as chips that open in the browser
+- Start, stop and restart for a container, and Compose up, stop and restart for a project, with a loading state while the action runs
+- Details panel with an **Info** tab (image, address, health, ports, mounts, environment variables, Compose labels) and a **Logs** tab with filter, wrap, timestamps and follow
+- Logs and an interactive shell in the integrated terminal, with the `dockion.terminalLocation` setting
+- Copy the URL or the container id, inspect, open the Compose file and open the project folder from the more menu
+- Offer to start Docker when it is not running (OrbStack, Docker Desktop, Colima and systemd)
+- Live updates from `docker events`
+- Settings `dockion.dockerPath` and `dockion.promptToStartDocker`
+- Light and dark themes, and reduced motion support
