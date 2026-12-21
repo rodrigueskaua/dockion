@@ -1,4 +1,5 @@
-:root { color-scheme: light dark; }
+body.vscode-light, body.vscode-high-contrast-light { color-scheme: light; }
+body.vscode-dark, body.vscode-high-contrast:not(.vscode-high-contrast-light) { color-scheme: dark; }
 html, body { height: 100%; }
 body { margin: 0; padding: 20px 24px 0; box-sizing: border-box; display: flex; flex-direction: column; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size, 13px); color: var(--vscode-foreground); }
 #head, .tabs { flex: none; }
