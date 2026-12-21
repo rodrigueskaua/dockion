@@ -291,10 +291,8 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "tsc -p . && node --test \"out/test/**/*.test.js\"",
-    "brands": "node scripts/generate-brands.mjs",
     "vscode:prepublish": "node esbuild.mjs --production",
-    "package": "vsce package",
-    "icons": "python3 scripts/generate-icons.py"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
