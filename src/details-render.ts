@@ -1,0 +1,124 @@
+import { brandFor } from './icons';
+import { escapeHtml } from './render';
+import { Details, portUrl, webPorts } from './parse';
+
+const row = (label: string, value: string): string => `<div class="kv"><span class="k">${escapeHtml(label)}</span><span class="v">${value}</span></div>`;
+
+const table = (heads: string[], rows: string[][]): string =>
+  `<div class="tbl"><div class="th">${heads.map((head) => `<span>${escapeHtml(head)}</span>`).join('')}</div>` +
+  rows.map((cells) => `<div class="tr">${cells.join('')}</div>`).join('') +
+  `</div>`;
+
+const fold = (id: string, title: string, count: number | undefined, body: string): string =>
+  `<details class="fold" data-fold="${id}"><summary><span class="fchev"></span><span class="ftitle">${escapeHtml(title)}</span>` +
+  `${count === undefined ? '' : `<span class="fcount">${count}</span>`}</summary><div class="fbody">${body}</div></details>`;
+
+const btn = (action: string, label: string, variant = ''): string =>
+  `<button class="act${variant ? ` ${variant}` : ''}" data-act="${action}">${escapeHtml(label)}</button>`;
+
+export const ago = (value: string, now: number = Date.now()): string => {
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time) || new Date(value).getFullYear() < 2000) return '-';
+  const seconds = Math.max(0, Math.round((now - time) / 1000));
+  if (seconds < 60) return 'just now';
+  const units: Array<[number, string]> = [
+    [86400, 'day'],
+    [3600, 'hour'],
+    [60, 'minute'],
+  ];
+  for (const [size, name] of units) {
+    if (seconds >= size) {
+      const amount = Math.floor(seconds / size);
+      return `${amount} ${name}${amount === 1 ? '' : 's'} ago`;
+    }
+  }
+  return '-';
+};
+
+const cell = (value: string): string => `<span class="cell" title="${escapeHtml(value)}">${escapeHtml(value)}</span>`;
+
+export interface RenderedDetails {
+  head: string;
+  info: string;
+}
+
+export const renderShell = (): string =>
+  `<div id="head"></div>` +
+  `<div class="tabs"><button data-tab="info" class="on">Info</button><button data-tab="logs">Logs</button></div>` +
+  `<section id="tab-info"></section>` +
+  `<section id="tab-logs" hidden>` +
+  `<div class="logbar">` +
+  `<input id="logfilter" type="text" placeholder="Filter logs" spellcheck="false" aria-label="Filter logs">` +
+  `<button class="toggle" data-toggle="wrap" aria-pressed="true" title="Wrap long lines">Wrap</button>` +
+  `<button class="toggle" data-toggle="ts" aria-pressed="true" title="Show timestamps">Time</button>` +
+  `<button class="toggle" data-toggle="follow" aria-pressed="true" title="Follow new output">Follow</button>` +
+  `<span class="spacer"></span><span id="logcount" class="hint"></span>` +
+  `<button class="act" data-logact="copy">Copy</button><button class="act" data-logact="save">Save</button>` +
+  `<button class="act" data-logact="clear">Clear</button><button class="act" data-logact="terminal">Terminal</button>` +
+  `</div>` +
+  `<div id="logwrap"><div id="log" role="log" tabindex="0"></div><button id="jump" hidden>Jump to latest</button></div>` +
+  `</section>`;
+
+export const renderDetails = (details: Details, status: string, brandUrl: (brand: string) => string, now: number = Date.now()): RenderedDetails => {
+  const running = details.state === 'running';
+  const brand = brandFor(details.image);
+  const web = webPorts(details.ports);
+  const header =
+    `<div class="dhead"><span class="ico b-${brand}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
+    `<div class="dtitle"><div class="dname">${escapeHtml(details.name)}</div><div class="dsub">${escapeHtml(status)}</div></div>` +
+    `<div class="dacts">${[running ? btn('stop', 'Stop', 'primary') : btn('start', 'Start', 'primary'), running ? btn('restart', 'Restart') : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
+  const links = web.map((port) => `<a class="link" data-url="${escapeHtml(portUrl(port))}">${escapeHtml(portUrl(port).replace(/^https?:\/\//, ''))}</a>`).join(' ');
+  const ips = details.networks.filter((network) => network.ip);
+  const overview =
+    `<div class="card">` +
+    row('Image', escapeHtml(details.image)) +
+    (links ? row('Open', links) : '') +
+    (ips.length > 0 ? row('IP', ips.map((network) => escapeHtml(ips.length > 1 ? `${network.ip} (${network.name})` : network.ip)).join('<br>')) : '') +
+    (running ? row('Started', escapeHtml(ago(details.startedAt, now))) : '') +
+    (details.health ? row('Health', `<span class="pill">${escapeHtml(details.health)}</span>`) : '') +
+    row('ID', `<a data-copy="${escapeHtml(details.id)}" title="Copy full ID">${escapeHtml(details.id.slice(0, 12))}</a>`) +
+    `</div>`;
+
+  const more = fold(
+    'more',
+    'More details',
+    undefined,
+    `<div class="card">` +
+      row('Created', escapeHtml(ago(details.created, now))) +
+      row('Restart policy', escapeHtml(details.restartPolicy)) +
+      (details.command ? row('Command', `<code>${escapeHtml(details.command)}</code>`) : '') +
+      (details.ports.length > 0 ? row('Ports', escapeHtml(details.ports.map((port) => `${port.host}:${port.container}`).join(', '))) : '') +
+      `</div>`,
+  );
+
+  const mounts =
+    details.mounts.length > 0
+      ? fold('mounts', 'Mounts', details.mounts.length, table(['Source', 'Destination'], details.mounts.map((mount) => [cell(mount.source), cell(mount.destination)])))
+      : '';
+
+  const env =
+    details.env.length > 0
+      ? fold(
+          'env',
+          'Environment',
+          details.env.length,
+          `<p class="hint">Click a value to reveal it.</p>` +
+            table(['Key', 'Value'], details.env.map((item) => [cell(item.key), `<span class="cell secret" tabindex="0" data-value="${escapeHtml(item.value)}">••••••••</span>`])),
+        )
+      : '';
+
+  const own = details.labels.filter((item) => !item.key.startsWith('com.docker.compose.'));
+  const compose = details.labels.filter((item) => item.key.startsWith('com.docker.compose.'));
+  const labels =
+    details.labels.length > 0
+      ? fold(
+          'labels',
+          'Labels',
+          details.labels.length,
+          (own.length > 0 ? table(['Key', 'Value'], own.map((item) => [cell(item.key), cell(item.value)])) : '') +
+            (compose.length > 0 ? fold('compose-labels', 'Compose labels', compose.length, table(['Key', 'Value'], compose.map((item) => [cell(item.key), cell(item.value)]))) : ''),
+        )
+      : '';
+
+  return { head: header, info: `${overview}${mounts}${env}${labels}${more}` };
+};
