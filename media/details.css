@@ -9,7 +9,7 @@ body { margin: 0; padding: 20px 24px 0; box-sizing: border-box; display: flex; f
 .dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 18px; }
 .ico { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(128, 128, 128, 0.2); box-shadow: inset 0 0 0 1px var(--vscode-widget-border, rgba(128, 128, 128, 0.2)); }
 .ico img { width: 26px; height: 26px; object-fit: contain; }
-.dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--vscode-editor-background); box-sizing: content-box; }
+.dot { position: absolute; z-index: 1; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--vscode-editor-background); box-sizing: content-box; }
 .dot.up { background: var(--vscode-testing-iconPassed, var(--vscode-charts-green, #22c55e)); }
 .dot.down { background: var(--vscode-testing-iconFailed, var(--vscode-charts-red, #ef4444)); }
 .dtitle { flex: 1 1 140px; min-width: 0; }
@@ -76,7 +76,6 @@ code { font-family: var(--vscode-editor-font-family); font-size: 12px; }
 #jump[hidden] { display: none; }
 .act:focus-visible, .tabs button:focus-visible, .secret:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
 .vscode-high-contrast .card, .vscode-high-contrast .tbl, .vscode-high-contrast #log { border-color: var(--vscode-contrastBorder); }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .card { margin-bottom: 14px; }
 .fold { margin: 6px 0; border-radius: 10px; }
 .fold > summary { display: flex; align-items: center; gap: 8px; padding: 8px 4px; cursor: pointer; list-style: none; color: var(--vscode-foreground); border-radius: 8px; }
@@ -92,3 +91,24 @@ code { font-family: var(--vscode-editor-font-family); font-size: 12px; }
 .fbody > .tbl + .fold { margin-top: 10px; }
 .hint { margin: 0 0 8px; color: var(--vscode-descriptionForeground); }
 .logbar .hint { margin: 0; }
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.act { transition: background-color 140ms var(--ease), opacity 140ms var(--ease), transform 140ms var(--ease); }
+.act:active:not(:disabled) { transform: scale(0.97); }
+.act:disabled { opacity: 0.55; cursor: default; }
+.tabs button { transition: color 140ms var(--ease), border-color 140ms var(--ease); }
+.toggle { transition: background-color 140ms var(--ease), opacity 140ms var(--ease), transform 140ms var(--ease); }
+.toggle:active { transform: scale(0.97); }
+.logbar input { transition: border-color 140ms var(--ease); }
+#jump { transition: background-color 140ms var(--ease), transform 140ms var(--ease); }
+#jump:active { transform: scale(0.97); }
+#jump:not([hidden]) { animation: rise 220ms var(--ease) both; }
+.fold > summary { transition: background-color 140ms var(--ease); }
+.fchev { transition: transform 160ms var(--ease); }
+.pane-enter, .fbody.opened { animation: rise 220ms var(--ease) both; }
+.ico.pending::before { content: ''; position: absolute; inset: -4px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--vscode-progressBar-background, var(--vscode-focusBorder)); animation: spin 900ms linear infinite; animation-delay: var(--spin-offset, 0ms); }
+.dhead[aria-busy="true"] .dtitle { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

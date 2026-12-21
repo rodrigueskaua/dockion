@@ -113,10 +113,12 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   };
 
-  const act = async (title: string, args: string[], cwd?: string) => {
+  const act = async (title: string, args: string[], options: { cwd?: string; busy?: string[] } = {}) => {
+    const keys = options.busy ?? [];
+    model.setBusy(keys, true);
     await vscode.window.withProgress({ location: vscode.ProgressLocation.Window, title }, async () => {
       try {
-        await run(args, cwd);
+        await run(args, options.cwd);
       } catch (error) {
         if (error instanceof DockerError && error.kind === 'down') {
           prompted = false;
@@ -126,7 +128,11 @@ export function activate(context: vscode.ExtensionContext): void {
         }
       }
     });
-    reload();
+    try {
+      await reloadNow();
+    } finally {
+      model.setBusy(keys, false);
+    }
   };
 
   const terminals = new Map<string, vscode.Terminal>();
@@ -151,6 +157,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const ids = (target: Target): string[] => (target instanceof ProjectNode ? target.containers.map((container) => container.id) : [target.info.id]);
 
+  const projectKeys = (node: ProjectNode): string[] => [`project:${node.name}`, ...ids(node)];
+
   const projectArgs = (node: ProjectNode, ...rest: string[]) => ['compose', '-p', node.name, ...rest];
 
   const openUrl = (url: string) => vscode.env.openExternal(vscode.Uri.parse(url));
@@ -171,9 +179,9 @@ export function activate(context: vscode.ExtensionContext): void {
 
   register('dockion.refresh', reloadNow);
   register('dockion.startDocker', startDocker);
-  register('dockion.start', (node: ContainerNode) => act('Starting container', ['start', ...ids(node)]));
-  register('dockion.stop', (node: ContainerNode) => act('Stopping container', ['stop', ...ids(node)]));
-  register('dockion.restart', (node: ContainerNode) => act('Restarting container', ['restart', ...ids(node)]));
+  register('dockion.start', (node: ContainerNode) => act('Starting container', ['start', ...ids(node)], { busy: ids(node) }));
+  register('dockion.stop', (node: ContainerNode) => act('Stopping container', ['stop', ...ids(node)], { busy: ids(node) }));
+  register('dockion.restart', (node: ContainerNode) => act('Restarting container', ['restart', ...ids(node)], { busy: ids(node) }));
   register('dockion.logs', (node: ContainerNode) => details.show(node.info.id, 'logs'));
   register('dockion.logsTerminal', (node: ContainerNode) =>
     terminal(`${node.info.service ?? node.info.name} (logs)`, ['logs', '-f', '--tail', '200', node.info.id], 'output'),
@@ -208,11 +216,11 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   register('dockion.projectUp', (node: ProjectNode) =>
     node.workingDir
-      ? act(`Starting ${node.name}`, projectArgs(node, 'up', '-d'), node.workingDir)
-      : act(`Starting ${node.name}`, ['start', ...ids(node)]),
+      ? act(`Starting ${node.name}`, projectArgs(node, 'up', '-d'), { cwd: node.workingDir, busy: projectKeys(node) })
+      : act(`Starting ${node.name}`, ['start', ...ids(node)], { busy: projectKeys(node) }),
   );
-  register('dockion.projectStop', (node: ProjectNode) => act(`Stopping ${node.name}`, projectArgs(node, 'stop')));
-  register('dockion.projectRestart', (node: ProjectNode) => act(`Restarting ${node.name}`, projectArgs(node, 'restart')));
+  register('dockion.projectStop', (node: ProjectNode) => act(`Stopping ${node.name}`, projectArgs(node, 'stop'), { busy: projectKeys(node) }));
+  register('dockion.projectRestart', (node: ProjectNode) => act(`Restarting ${node.name}`, projectArgs(node, 'restart'), { busy: projectKeys(node) }));
   register('dockion.openComposeFile', async (node: ProjectNode) => {
     const file = projectFile(node);
     if (!file) return;

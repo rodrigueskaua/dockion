@@ -18,6 +18,7 @@ const group = (containers: ContainerInfo[]): ProjectNode[] => {
 export class Model {
   private containers: ContainerInfo[] = [];
   private filter = '';
+  private busy = new Set<string>();
   private listeners: Array<() => void> = [];
   failure: DockerFailure | undefined;
   failureMessage: string | undefined;
@@ -33,6 +34,18 @@ export class Model {
   setFilter(value: string): void {
     this.filter = value.trim().toLowerCase();
     this.notify();
+  }
+
+  setBusy(keys: string[], on: boolean): void {
+    for (const key of keys) {
+      if (on) this.busy.add(key);
+      else this.busy.delete(key);
+    }
+    this.notify();
+  }
+
+  isBusy(key: string): boolean {
+    return this.busy.has(key);
   }
 
   async refresh(): Promise<void> {
@@ -71,6 +84,7 @@ export class Model {
       filter: this.filter,
       running: projects.filter((project) => project.running > 0),
       stopped: projects.filter((project) => project.running === 0),
+      busy: new Set(this.busy),
     };
   }
 }

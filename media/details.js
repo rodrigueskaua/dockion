@@ -18,14 +18,28 @@
   let frame = 0;
   let filter = '';
   let tab = 'info';
+  let quiet = 0;
 
   const persist = () => vscode.setState({ wrap: options.wrap, ts: options.ts });
 
-  const applyTab = () => {
+  const enter = (element) => {
+    element.classList.remove('pane-enter');
+    void element.offsetWidth;
+    element.classList.add('pane-enter');
+    setTimeout(() => element.classList.remove('pane-enter'), 320);
+  };
+
+  const applyTab = (animate) => {
     document.querySelectorAll('.tabs button').forEach((button) => button.classList.toggle('on', button.dataset.tab === tab));
     info.hidden = tab !== 'info';
     logSection.hidden = tab !== 'logs';
     if (tab === 'logs') scrollToEnd();
+    if (animate) enter(tab === 'info' ? info : logSection);
+  };
+
+  const stamp = () => {
+    const offset = `-${Math.round(performance.now() % 900)}ms`;
+    document.querySelectorAll('.ico.pending').forEach((element) => element.style.setProperty('--spin-offset', offset));
   };
 
   const applyOptions = () => {
@@ -167,12 +181,15 @@
     if (message.type === 'render') {
       head.innerHTML = message.head;
       info.innerHTML = message.info;
+      quiet = performance.now() + 250;
       info.querySelectorAll('details[data-fold]').forEach((item) => {
         if (folds.has(item.dataset.fold)) item.open = true;
       });
+      stamp();
     } else if (message.type === 'tab') {
+      const changed = tab !== message.tab;
       tab = message.tab;
-      applyTab();
+      applyTab(changed);
     } else if (message.type === 'reset') {
       clearLog();
     } else if (message.type === 'log') {
@@ -218,8 +235,14 @@
     (event) => {
       const item = event.target;
       if (!item.dataset || !item.dataset.fold) return;
-      if (item.open) folds.add(item.dataset.fold);
-      else folds.delete(item.dataset.fold);
+      if (item.open) {
+        folds.add(item.dataset.fold);
+        const body = item.querySelector(':scope > .fbody');
+        if (body && performance.now() > quiet) {
+          body.classList.add('opened');
+          setTimeout(() => body.classList.remove('opened'), 320);
+        }
+      } else folds.delete(item.dataset.fold);
     },
     true,
   );
@@ -228,8 +251,9 @@
     const target = event.target;
     const tabButton = target.closest('[data-tab]');
     if (tabButton) {
+      const changed = tab !== tabButton.dataset.tab;
       tab = tabButton.dataset.tab;
-      applyTab();
+      applyTab(changed);
       vscode.postMessage({ type: 'tab', tab });
       return;
     }
