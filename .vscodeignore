@@ -1,16 +1,11 @@
 .vscode/**
 src/**
-scripts/**
 out/**
 node_modules/**
 .github/**
 esbuild.mjs
 tsconfig.json
 **/*.map
-media/logo.svg
-media/app-icon.svg
-media/app-icon.png
-media/brand/**
 images/**
 SECURITY.md
 CONTRIBUTING.md
