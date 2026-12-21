@@ -10,6 +10,8 @@
   const jump = $('jump');
   const saved = vscode.getState() || {};
   const folds = new Set();
+  const i18n = JSON.parse(document.body.dataset.i18n || '{}');
+  const tr = (key, fallback, ...args) => (i18n[key] || fallback).replace(/\{(\d+)\}/g, (_, index) => args[Number(index)]);
   const options = { wrap: saved.wrap !== false, ts: saved.ts !== false, follow: true };
   const MAX_LINES = 5000;
   const entries = [];
@@ -56,7 +58,7 @@
 
   const updateCount = () => {
     const visible = entries.filter((entry) => !entry.el.hidden).length;
-    countEl.textContent = filter ? `${visible} of ${entries.length} lines` : `${entries.length} lines`;
+    countEl.textContent = filter ? tr('filtered', '{0} of {1} lines', visible, entries.length) : tr('lines', '{0} lines', entries.length);
   };
 
   const ansi = (text, target) => {
@@ -173,7 +175,7 @@
       plain = body;
       writeJson(data, text, false, 0);
       el.classList.add('json');
-      el.title = 'Click to expand';
+      el.title = tr('expand', 'Click to expand');
       jsonLines.set(el, { data, text });
     } else {
       plain = ansi(body, text);
@@ -260,7 +262,7 @@
         partial = '';
         flush();
       }
-      meta('End of stream');
+      meta(tr('end', 'End of stream'));
     }
   });
 
@@ -349,7 +351,7 @@
       view.text.classList.toggle('pretty', pretty);
       view.text.textContent = '';
       writeJson(view.data, view.text, pretty, 0);
-      jsonLine.title = pretty ? 'Click to collapse' : 'Click to expand';
+      jsonLine.title = pretty ? tr('collapse', 'Click to collapse') : tr('expand', 'Click to expand');
       return;
     }
     const logAction = target.closest('[data-logact]');

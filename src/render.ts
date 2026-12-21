@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { imageName, LIST_LIMIT, volumeLabel, type ImageInfo, type VolumeInfo } from './extras';
 import { iconClass, iconFor, projectSvg, type Icon } from './icons';
 import { ContainerInfo, portUrl, webPorts } from './parse';
@@ -37,15 +38,15 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): s
     ? web.map((port) => `<a class="chip" data-url="${escapeHtml(portUrl(port))}" title="${escapeHtml(portUrl(port))}">:${port.host}</a>`).join('')
     : '';
   const buttons = [
-    slot(running && web.length > 0 ? button('openBrowser', 'Open in browser', glyphs.open) : ''),
-    slot(running ? button('stop', 'Stop', glyphs.stop) : button('start', 'Start', glyphs.play)),
-    slot(button('more', 'More', glyphs.more, true)),
+    slot(running && web.length > 0 ? button('openBrowser', t('Open in browser'), glyphs.open) : ''),
+    slot(running ? button('stop', t('Stop'), glyphs.stop) : button('start', t('Start'), glyphs.play)),
+    slot(button('more', t('More'), glyphs.more, true)),
   ].join('');
   const icon = iconFor(info.image, info.service);
   return (
     `<div class="row container${running ? '' : ' stopped'}${busy ? ' pending' : ''}"${busy ? ' aria-busy="true"' : ''} tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
     `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
-    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span>${running ? '<span class="stat"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span>' : '<span class="state">Stopped</span>'}</span>` +
+    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span>${running ? '<span class="stat"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span>' : `<span class="state">${escapeHtml(t('Stopped'))}</span>`}</span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>`
   );
@@ -57,8 +58,8 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
   const buttons = project.isCompose
     ? [
         slot(),
-        slot(up ? button('projectStop', 'Compose stop', glyphs.stop) : button('projectUp', 'Compose up', glyphs.play)),
-        slot(button('more', 'More', glyphs.more, true)),
+        slot(up ? button('projectStop', t('Compose stop'), glyphs.stop) : button('projectUp', t('Compose up'), glyphs.play)),
+        slot(button('more', t('More'), glyphs.more, true)),
       ].join('')
     : '';
   return (
@@ -66,7 +67,7 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
     `<div class="row phead${pending ? ' pending' : ''}"${pending ? ' aria-busy="true"' : ''} tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
     `<span class="chev">${glyphs.chevron}</span>` +
     `<span class="pico">${projectSvg()}</span>` +
-    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span><span class="stat total"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span></span>` +
+    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${escapeHtml(t('{0}/{1} running', project.running, project.containers.length))}</span><span class="stat total"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>` +
     `<div class="children">${project.containers.map((container) => containerRow(container, brandUrl, busy.has(container.id))).join('')}</div>` +
@@ -78,10 +79,10 @@ const section = (label: string, state: 'up' | 'down', projects: ProjectNode[], b
   projects.length === 0 ? '' : `<div class="sec ${state}"><i class="sdot"></i>${label}<span class="n">${projects.length}</span></div>${projects.map((project) => projectBlock(project, brandUrl, busy)).join('')}`;
 
 const copyRow = (kind: string, value: string, icon: string, name: string, sub: string, meta = ''): string =>
-  `<div class="row xrow" tabindex="0" data-kind="${kind}" data-copy="${escapeHtml(value)}" title="Copy name">` +
+  `<div class="row xrow" tabindex="0" data-kind="${kind}" data-copy="${escapeHtml(value)}" title="${escapeHtml(t('Copy name'))}">` +
   `${icon}<span class="txt"><span class="name">${escapeHtml(name)}</span><span class="sub">${escapeHtml(sub)}</span></span>${meta ? `<span class="meta">${meta}</span>` : ''}</div>`;
 
-const usedPill = '<span class="used">In use</span>';
+const usedPill = (): string => `<span class="used">${escapeHtml(t('In use'))}</span>`;
 
 const volumeRow = (volume: VolumeInfo): string =>
   copyRow(
@@ -89,21 +90,21 @@ const volumeRow = (volume: VolumeInfo): string =>
     volume.name,
     `<span class="ico plain">${glyphs.volume}</span>`,
     volumeLabel(volume.name),
-    volume.users.length > 0 ? volume.users.join(', ') : 'Not used',
-    volume.users.length > 0 ? usedPill : '',
+    volume.users.length > 0 ? volume.users.join(', ') : t('Not used'),
+    volume.users.length > 0 ? usedPill() : '',
   );
 
 const imageRow = (image: ImageInfo, brandUrl: BrandUrl): string => {
   const name = imageName(image);
   const icon = iconFor(image.repository === '<none>' ? '' : image.repository);
-  const meta = `${image.size ? `<span class="size">${escapeHtml(image.size)}</span>` : ''}${image.users > 0 ? usedPill : ''}`;
+  const meta = `${image.size ? `<span class="size">${escapeHtml(image.size)}</span>` : ''}${image.users > 0 ? usedPill() : ''}`;
   return copyRow('image', name, `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}</span>`, name, image.created, meta);
 };
 
 const panel = (kind: string, loaded: boolean, rows: string[]): string => {
   const shown = rows.slice(0, LIST_LIMIT).join('');
-  const more = rows.length > LIST_LIMIT ? `<div class="xempty">and ${rows.length - LIST_LIMIT} more, use the search to narrow down</div>` : '';
-  const empty = loaded && rows.length === 0 ? '<div class="xempty">Nothing here</div>' : '';
+  const more = rows.length > LIST_LIMIT ? `<div class="xempty">${escapeHtml(t('and {0} more, use the search to narrow down', rows.length - LIST_LIMIT))}</div>` : '';
+  const empty = loaded && rows.length === 0 ? `<div class="xempty">${escapeHtml(t('Nothing here'))}</div>` : '';
   return `<div class="xpanel" data-extra="${kind}" hidden>${shown}${more}${empty}</div>`;
 };
 
@@ -116,8 +117,8 @@ const extrasHtml = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
   if (!volumes && !images) return '';
   return (
     `<div class="xwrap"><div class="xtabs">` +
-    (volumes ? tab('volumes', 'Volumes', glyphs.volume, snapshot.extras.has('volumes'), snapshot.volumes.length) : '') +
-    (images ? tab('images', 'Images', glyphs.image, snapshot.extras.has('images'), snapshot.images.length) : '') +
+    (volumes ? tab('volumes', t('Volumes'), glyphs.volume, snapshot.extras.has('volumes'), snapshot.volumes.length) : '') +
+    (images ? tab('images', t('Images'), glyphs.image, snapshot.extras.has('images'), snapshot.images.length) : '') +
     `</div>` +
     (volumes ? panel('volumes', snapshot.extras.has('volumes'), snapshot.volumes.map(volumeRow)) : '') +
     (images ? panel('images', snapshot.extras.has('images'), snapshot.images.map((image) => imageRow(image, brandUrl))) : '') +
@@ -129,24 +130,28 @@ const message = (title: string, text: string, buttons: Array<[string, string]> =
   `<div class="empty"><div class="etitle">${escapeHtml(title)}</div><div class="etext">${escapeHtml(text)}</div>` +
   `${buttons.map(([action, label]) => `<button class="primary" data-global="${action}">${escapeHtml(label)}</button>`).join('')}</div>`;
 
+export const viewStrings = (): Record<string, string> => ({
+  usage: t('Memory {0}, CPU {1}'),
+});
+
 export const renderBody = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
   if (snapshot.failure === 'down') {
-    return message('Docker is not running', 'Start it to see and manage your containers.', [['startDocker', 'Start Docker']]);
+    return message(t('Docker is not running'), t('Start it to see and manage your containers.'), [['startDocker', t('Start Docker')]]);
   }
   if (snapshot.failure === 'missing') {
-    return message('Docker was not found', 'Install Docker or point dockion to the docker executable.', [
-      ['openSettings', 'Set docker path'],
-      ['install', 'Install Docker'],
+    return message(t('Docker was not found'), t('Install Docker or point dockion to the docker executable.'), [
+      ['openSettings', t('Set docker path')],
+      ['install', t('Install Docker')],
     ]);
   }
   if (snapshot.failure === 'other') {
-    return message('Docker returned an error', snapshot.failureMessage ?? '', [['refresh', 'Try again']]);
+    return message(t('Docker returned an error'), snapshot.failureMessage ?? '', [['refresh', t('Try again')]]);
   }
   const tail = extrasHtml(snapshot, brandUrl);
   if (snapshot.total === 0) {
-    return message('No containers yet', 'Run docker compose up in a project and it will show up here.') + tail;
+    return message(t('No containers yet'), t('Run docker compose up in a project and it will show up here.')) + tail;
   }
-  const body = section('Running', 'up', snapshot.running, brandUrl, snapshot.busy) + section('Stopped', 'down', snapshot.stopped, brandUrl, snapshot.busy);
+  const body = section(t('Running'), 'up', snapshot.running, brandUrl, snapshot.busy) + section(t('Stopped'), 'down', snapshot.stopped, brandUrl, snapshot.busy);
   const hasRows = snapshot.volumes.length + snapshot.images.length > 0;
-  return (body || (hasRows ? '' : message('No matches', `Nothing matches "${snapshot.filter}".`))) + tail;
+  return (body || (hasRows ? '' : message(t('No matches'), t('Nothing matches "{0}".', snapshot.filter)))) + tail;
 };

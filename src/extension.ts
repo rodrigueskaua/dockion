@@ -6,10 +6,12 @@ import { portUrl, webPorts } from './parse';
 import { ContainerNode, Model, ProjectNode } from './model';
 import { DetailsPanel } from './details';
 import { DockerView, ViewMessage } from './view';
+import { setTranslator } from './i18n';
 
 type Target = ContainerNode | ProjectNode;
 
 export function activate(context: vscode.ExtensionContext): void {
+  setTranslator((message, ...args) => vscode.l10n.t(message, ...args));
   const model = new Model();
   const settings = () => vscode.workspace.getConfiguration('dockion');
   let refreshTimer: NodeJS.Timeout | undefined;
@@ -25,8 +27,9 @@ export function activate(context: vscode.ExtensionContext): void {
   const promptStart = async () => {
     if (prompted || starting || !settings().get<boolean>('promptToStartDocker', true)) return;
     prompted = true;
-    const choice = await vscode.window.showInformationMessage('Docker is not running. Start it now?', 'Start Docker', 'Not now');
-    if (choice === 'Start Docker') await startDocker();
+    const start = vscode.l10n.t('Start Docker');
+    const choice = await vscode.window.showInformationMessage(vscode.l10n.t('Docker is not running. Start it now?'), start, vscode.l10n.t('Not now'));
+    if (choice === start) await startDocker();
   };
 
   const reloadNow = async () => {
@@ -66,7 +69,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const sorted = [...engines].sort((a, b) => (a.id === remembered ? -1 : b.id === remembered ? 1 : 0));
     const picked = await vscode.window.showQuickPick(
       sorted.map((engine) => ({ label: engine.label, engine })),
-      { placeHolder: 'Which Docker engine should be started?' },
+      { placeHolder: vscode.l10n.t('Which Docker engine should be started?') },
     );
     if (picked) await context.globalState.update('dockion.engine', picked.engine.id);
     return picked?.engine;
@@ -83,19 +86,19 @@ export function activate(context: vscode.ExtensionContext): void {
       }
       const engines = await detectEngines();
       if (engines.length === 0) {
-        const choice = await vscode.window.showErrorMessage('No Docker engine was found on this machine.', 'Install Docker');
+        const choice = await vscode.window.showErrorMessage(vscode.l10n.t('No Docker engine was found on this machine.'), vscode.l10n.t('Install Docker'));
         if (choice) vscode.env.openExternal(vscode.Uri.parse('https://docs.docker.com/get-docker/'));
         return;
       }
       const engine = await pickEngine(engines);
       if (!engine) return;
       const ready = await vscode.window.withProgress(
-        { location: vscode.ProgressLocation.Notification, title: `Starting ${engine.label}`, cancellable: true },
+        { location: vscode.ProgressLocation.Notification, title: vscode.l10n.t('Starting {0}', engine.label), cancellable: true },
         async (_progress, token) => {
           try {
             await engine.start();
           } catch (error) {
-            vscode.window.showErrorMessage(`Could not start ${engine.label}: ${(error as Error).message}`);
+            vscode.window.showErrorMessage(vscode.l10n.t('Could not start {0}: {1}', engine.label, (error as Error).message));
             return false;
           }
           return waitForDocker(120000, token);
@@ -104,9 +107,9 @@ export function activate(context: vscode.ExtensionContext): void {
       if (ready) {
         startEvents();
         await reloadNow();
-        vscode.window.setStatusBarMessage('Docker is running', 4000);
+        vscode.window.setStatusBarMessage(vscode.l10n.t('Docker is running'), 4000);
       } else {
-        vscode.window.showWarningMessage('Docker did not become ready in time. Try again or start it manually.');
+        vscode.window.showWarningMessage(vscode.l10n.t('Docker did not become ready in time. Try again or start it manually.'));
       }
     } finally {
       starting = false;
@@ -166,7 +169,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const pickUrl = async (node: ContainerNode): Promise<string | undefined> => {
     const urls = webPorts(node.info.ports).map(portUrl);
     if (urls.length <= 1) return urls[0];
-    return vscode.window.showQuickPick(urls, { placeHolder: `Open ${node.info.service ?? node.info.name} at` });
+    return vscode.window.showQuickPick(urls, { placeHolder: vscode.l10n.t('Open {0} at', node.info.service ?? node.info.name) });
   };
 
   const projectFile = (node: ProjectNode): string | undefined => {
@@ -179,9 +182,9 @@ export function activate(context: vscode.ExtensionContext): void {
 
   register('dockion.refresh', reloadNow);
   register('dockion.startDocker', startDocker);
-  register('dockion.start', (node: ContainerNode) => act('Starting container', ['start', ...ids(node)], { busy: ids(node) }));
-  register('dockion.stop', (node: ContainerNode) => act('Stopping container', ['stop', ...ids(node)], { busy: ids(node) }));
-  register('dockion.restart', (node: ContainerNode) => act('Restarting container', ['restart', ...ids(node)], { busy: ids(node) }));
+  register('dockion.start', (node: ContainerNode) => act(vscode.l10n.t('Starting container'), ['start', ...ids(node)], { busy: ids(node) }));
+  register('dockion.stop', (node: ContainerNode) => act(vscode.l10n.t('Stopping container'), ['stop', ...ids(node)], { busy: ids(node) }));
+  register('dockion.restart', (node: ContainerNode) => act(vscode.l10n.t('Restarting container'), ['restart', ...ids(node)], { busy: ids(node) }));
   register('dockion.logs', (node: ContainerNode) => details.show(node.info.id, 'logs'));
   register('dockion.logsTerminal', (node: ContainerNode) =>
     terminal(`${node.info.service ?? node.info.name} (logs)`, ['logs', '-f', '--tail', '200', node.info.id], 'output'),
@@ -198,12 +201,12 @@ export function activate(context: vscode.ExtensionContext): void {
     const url = await pickUrl(node);
     if (url) {
       await vscode.env.clipboard.writeText(url);
-      vscode.window.setStatusBarMessage(`Copied ${url}`, 3000);
+      vscode.window.setStatusBarMessage(vscode.l10n.t('Copied {0}', url), 3000);
     }
   });
   register('dockion.copyId', async (node: ContainerNode) => {
     await vscode.env.clipboard.writeText(node.info.id);
-    vscode.window.setStatusBarMessage('Copied container id', 3000);
+    vscode.window.setStatusBarMessage(vscode.l10n.t('Copied container id'), 3000);
   });
   register('dockion.inspect', async (node: ContainerNode) => {
     try {
@@ -216,18 +219,18 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   register('dockion.projectUp', (node: ProjectNode) =>
     node.workingDir
-      ? act(`Starting ${node.name}`, projectArgs(node, 'up', '-d'), { cwd: node.workingDir, busy: projectKeys(node) })
-      : act(`Starting ${node.name}`, ['start', ...ids(node)], { busy: projectKeys(node) }),
+      ? act(vscode.l10n.t('Starting {0}', node.name), projectArgs(node, 'up', '-d'), { cwd: node.workingDir, busy: projectKeys(node) })
+      : act(vscode.l10n.t('Starting {0}', node.name), ['start', ...ids(node)], { busy: projectKeys(node) }),
   );
-  register('dockion.projectStop', (node: ProjectNode) => act(`Stopping ${node.name}`, projectArgs(node, 'stop'), { busy: projectKeys(node) }));
-  register('dockion.projectRestart', (node: ProjectNode) => act(`Restarting ${node.name}`, projectArgs(node, 'restart'), { busy: projectKeys(node) }));
+  register('dockion.projectStop', (node: ProjectNode) => act(vscode.l10n.t('Stopping {0}', node.name), projectArgs(node, 'stop'), { busy: projectKeys(node) }));
+  register('dockion.projectRestart', (node: ProjectNode) => act(vscode.l10n.t('Restarting {0}', node.name), projectArgs(node, 'restart'), { busy: projectKeys(node) }));
   register('dockion.openComposeFile', async (node: ProjectNode) => {
     const file = projectFile(node);
     if (!file) return;
     try {
       await vscode.window.showTextDocument(vscode.Uri.file(file));
     } catch {
-      vscode.window.showWarningMessage(`Compose file not found: ${file}`);
+      vscode.window.showWarningMessage(vscode.l10n.t('Compose file not found: {0}', file));
     }
   });
   register('dockion.openProjectFolder', (node: ProjectNode) => {
@@ -240,24 +243,24 @@ export function activate(context: vscode.ExtensionContext): void {
   const moreItems = (message: ViewMessage): Array<{ label: string; command: string }> => {
     if (message.kind === 'project') {
       return [
-        { label: 'Restart project', command: 'projectRestart' },
-        { label: 'Open Compose file', command: 'openComposeFile' },
-        { label: 'Open project folder in new window', command: 'openProjectFolder' },
-        { label: 'Reveal in Finder', command: 'revealProject' },
+        { label: vscode.l10n.t('Restart project'), command: 'projectRestart' },
+        { label: vscode.l10n.t('Open Compose file'), command: 'openComposeFile' },
+        { label: vscode.l10n.t('Open project folder in new window'), command: 'openProjectFolder' },
+        { label: vscode.l10n.t('Reveal in Finder'), command: 'revealProject' },
       ];
     }
     const node = model.container(message.id ?? '');
     const running = node?.info.state === 'running';
     const web = node ? webPorts(node.info.ports).length > 0 : false;
     return [
-      { label: 'Show details', command: 'openDetails' },
-      ...(running ? [{ label: 'Restart', command: 'restart' }] : []),
-      { label: 'Show logs', command: 'logs' },
-      { label: 'Show logs in terminal', command: 'logsTerminal' },
-      ...(running ? [{ label: 'Open shell', command: 'shell' }] : []),
-      ...(running && web ? [{ label: 'Open in browser', command: 'openBrowser' }, { label: 'Copy URL', command: 'copyUrl' }] : []),
-      { label: 'Copy container ID', command: 'copyId' },
-      { label: 'Inspect', command: 'inspect' },
+      { label: vscode.l10n.t('Show details'), command: 'openDetails' },
+      ...(running ? [{ label: vscode.l10n.t('Restart'), command: 'restart' }] : []),
+      { label: vscode.l10n.t('Show logs'), command: 'logs' },
+      { label: vscode.l10n.t('Show logs in terminal'), command: 'logsTerminal' },
+      ...(running ? [{ label: vscode.l10n.t('Open shell'), command: 'shell' }] : []),
+      ...(running && web ? [{ label: vscode.l10n.t('Open in browser'), command: 'openBrowser' }, { label: vscode.l10n.t('Copy URL'), command: 'copyUrl' }] : []),
+      { label: vscode.l10n.t('Copy container ID'), command: 'copyId' },
+      { label: vscode.l10n.t('Inspect'), command: 'inspect' },
     ];
   };
 
@@ -272,7 +275,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }
     if (message.type === 'copy' && message.value) {
       await vscode.env.clipboard.writeText(message.value);
-      vscode.window.setStatusBarMessage(`Copied ${message.value.length > 40 ? `${message.value.slice(0, 40)}…` : message.value}`, 2000);
+      vscode.window.setStatusBarMessage(vscode.l10n.t('Copied {0}', message.value.length > 40 ? `${message.value.slice(0, 40)}…` : message.value), 2000);
       return;
     }
     if (message.type === 'select' && message.id) {
@@ -295,7 +298,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const node = message.kind === 'project' ? model.project(message.id) : model.container(message.id);
     if (!node) return;
     if (message.action === 'more') {
-      const picked = await vscode.window.showQuickPick(moreItems(message), { placeHolder: 'More actions' });
+      const picked = await vscode.window.showQuickPick(moreItems(message), { placeHolder: vscode.l10n.t('More actions') });
       if (picked) vscode.commands.executeCommand(`dockion.${picked.command}`, node);
       return;
     }

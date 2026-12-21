@@ -4,6 +4,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
 
+**English** · [Português (Brasil)](https://github.com/rodrigueskaua/dockion/blob/main/README.pt-br.md)
+
 Your Docker containers in the VS Code sidebar, grouped by Compose project. Works with Docker Desktop, OrbStack, Colima and any setup that has the `docker` CLI.
 
 ![dockion in VS Code: containers grouped by Compose project, a container's live logs, and stopping and starting one from the list](images/demo.gif)
@@ -71,6 +73,8 @@ It is also on the [Marketplace](https://marketplace.visualstudio.com/items?itemN
 | `dockion.showVolumes` | `true` | Show the Volumes list. It is read-only and only asks Docker when you open it |
 | `dockion.showImages` | `true` | Show the Images list. It is read-only and only asks Docker when you open it |
 | `dockion.terminalLocation` | `editor` | Open shells and terminal logs beside the details panel (`editor`) or in the bottom panel (`panel`) |
+
+dockion also speaks Brazilian Portuguese when VS Code is set to that language (install the **Portuguese (Brazil)** language pack).
 
 ## Troubleshooting
 
