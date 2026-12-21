@@ -69,8 +69,8 @@ test('every alias points to a shipped asset', () => {
   }
 });
 
-test('project icon has a closed and an open folder', () => {
+test('project icon is a single folder', () => {
   const svg = projectSvg();
   assert.match(svg, /f-closed/);
-  assert.match(svg, /f-open/);
+  assert.doesNotMatch(svg, /f-open/);
 });
