@@ -23,9 +23,9 @@ Instale pela aba de extensões (busque por **dockion**) ou rode `code --install-
 
 ## Sobre
 
-Fiz o dockion para as coisas pequenas pelas quais eu ficava abrindo o Docker Desktop: ver o que está rodando, abrir uma porta, ler um log, iniciar ou parar um projeto.
+Fiz o dockion para as coisas pequenas que me faziam abrir o Docker Desktop toda hora: ver o que está rodando, abrir uma porta, ler um log, subir ou parar um projeto.
 
-A visão de containers da extensão [Container Tools](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers), da Microsoft, também faz essas coisas. Eu queria uma interface mais simples, parecida com a lista de containers do OrbStack, com os projetos em primeiro lugar e os botões menos usados fora do caminho. O dockion é pequeno de propósito. Ele não substitui o Container Tools, que faz muito mais (Dockerfiles, registries, depuração), e as duas funcionam lado a lado.
+A extensão [Container Tools](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers), da Microsoft, também faz isso. Eu queria algo mais simples, no estilo da lista de containers do OrbStack, com os projetos na frente e os botões menos usados fora do caminho. O dockion é pequeno de propósito: não substitui o Container Tools, que faz muito mais (Dockerfile, registries, depuração), e as duas podem ficar instaladas juntas.
 
 ## Recursos
 
