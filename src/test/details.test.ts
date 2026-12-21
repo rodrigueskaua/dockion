@@ -83,7 +83,7 @@ test('the shell keeps the log viewer outside of the re-rendered areas', () => {
 test('shows a working state and disables the actions while busy', () => {
   const rendered = renderDetails(parseInspect(raw), 'Up 5 minutes', () => 'x', Date.now(), true);
   assert.match(rendered.head, /aria-busy="true"/);
-  assert.match(rendered.head, /class="ico b-[a-z0-9-]+ pending"/);
+  assert.match(rendered.head, /class="ico [a-z0-9 -]+ pending"/);
   assert.match(rendered.head, /data-act="stop" disabled/);
   assert.match(rendered.head, />Working</);
   assert.doesNotMatch(rendered.head, /Up 5 minutes/);

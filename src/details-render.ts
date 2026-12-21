@@ -1,5 +1,5 @@
-import { brandFor } from './icons';
-import { escapeHtml } from './render';
+import { iconClass, iconFor } from './icons';
+import { escapeHtml, iconContent } from './render';
 import { Details, portUrl, webPorts } from './parse';
 
 const row = (label: string, value: string): string => `<div class="kv"><span class="k">${escapeHtml(label)}</span><span class="v">${value}</span></div>`;
@@ -61,10 +61,10 @@ export const renderShell = (): string =>
 
 export const renderDetails = (details: Details, status: string, brandUrl: (brand: string) => string, now: number = Date.now(), busy = false): RenderedDetails => {
   const running = details.state === 'running';
-  const brand = brandFor(details.image);
+  const icon = iconFor(details.image);
   const web = webPorts(details.ports);
   const header =
-    `<div class="dhead"${busy ? ' aria-busy="true"' : ''}><span class="ico b-${brand}${busy ? ' pending' : ''}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
+    `<div class="dhead"${busy ? ' aria-busy="true"' : ''}><span class="ico ${iconClass(icon)}${busy ? ' pending' : ''}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
     `<div class="dtitle"><div class="dname">${escapeHtml(details.name)}</div><div class="dsub">${busy ? 'Working' : escapeHtml(status)}</div></div>` +
     `<div class="dacts">${[running ? btn('stop', 'Stop', 'primary', busy) : btn('start', 'Start', 'primary', busy), running ? btn('restart', 'Restart', '', busy) : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
   const links = web.map((port) => `<a class="link" data-url="${escapeHtml(portUrl(port))}">${escapeHtml(portUrl(port).replace(/^https?:\/\//, ''))}</a>`).join(' ');

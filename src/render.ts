@@ -1,4 +1,4 @@
-import { brandFor, projectSvg } from './icons';
+import { iconClass, iconFor, projectSvg, type Icon } from './icons';
 import { ContainerInfo, portUrl, webPorts } from './parse';
 import { ProjectNode, Snapshot } from './nodes';
 
@@ -22,6 +22,9 @@ const button = (action: string, label: string, icon: string, secondary = false):
 
 export type BrandUrl = (brand: string) => string;
 
+export const iconContent = (icon: Icon, brandUrl: BrandUrl): string =>
+  'id' in icon ? `<img src="${escapeHtml(brandUrl(icon.id))}" alt="">` : `<b>${icon.letter}</b>`;
+
 const slot = (content = ''): string => (content ? content : '<span class="slot"></span>');
 
 const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): string => {
@@ -35,10 +38,10 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): s
     slot(running ? button('stop', 'Stop', glyphs.stop) : button('start', 'Start', glyphs.play)),
     slot(button('more', 'More', glyphs.more, true)),
   ].join('');
-  const brand = brandFor(info.image, info.service);
+  const icon = iconFor(info.image, info.service);
   return (
     `<div class="row container${running ? '' : ' stopped'}${busy ? ' pending' : ''}"${busy ? ' aria-busy="true"' : ''} tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
-    `<span class="ico b-${brand}"><img src="${escapeHtml(brandUrl(brand))}" alt=""><i class="dot ${running ? 'up' : 'down'}"></i></span>` +
+    `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
     `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>`
