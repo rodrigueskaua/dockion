@@ -115,9 +115,9 @@ export const detectEngines = async (): Promise<Engine[]> => {
     if (await which('systemctl')) {
       engines.push({
         id: 'systemd',
-        label: 'Docker service (systemd, asks for sudo)',
+        label: vscode.l10n.t('Docker service (systemd, asks for sudo)'),
         start: async () => {
-          const terminal = vscode.window.createTerminal({ name: 'Start Docker' });
+          const terminal = vscode.window.createTerminal({ name: vscode.l10n.t('Start Docker') });
           terminal.show();
           terminal.sendText('sudo systemctl start docker');
         },

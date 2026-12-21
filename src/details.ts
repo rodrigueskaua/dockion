@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
 import { ChildProcess, spawn } from 'child_process';
 import { dockerEnv, dockerPath, run } from './docker';
-import { renderDetails, renderShell } from './details-render';
+import { detailsStrings, renderDetails, renderShell } from './details-render';
+import { escapeHtml } from './render';
 import { Model } from './model';
 import { parseInspect } from './parse';
 
@@ -41,7 +42,7 @@ export class DetailsPanel {
 
   private create(): void {
     const media = vscode.Uri.joinPath(this.extensionUri, 'media');
-    const panel = vscode.window.createWebviewPanel('dockion.details', 'Container', { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {
+    const panel = vscode.window.createWebviewPanel('dockion.details', vscode.l10n.t('Container'), { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {
       enableScripts: true,
       retainContextWhenHidden: true,
       localResourceRoots: [media],
@@ -55,7 +56,7 @@ export class DetailsPanel {
       `<!DOCTYPE html><html><head><meta charset="UTF-8">` +
       `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}'; img-src ${webview.cspSource} data:;">` +
       `<link rel="stylesheet" href="${uri('details.css')}"><link rel="stylesheet" href="${uri('brands.css')}"></head>` +
-      `<body>${renderShell()}<script nonce="${nonce}" src="${uri('details.js')}"></script></body></html>`;
+      `<body data-i18n="${escapeHtml(JSON.stringify(detailsStrings()))}">${renderShell()}<script nonce="${nonce}" src="${uri('details.js')}"></script></body></html>`;
     webview.onDidReceiveMessage(async (message) => {
       if (message.type === 'ready') {
         this.panel?.webview.postMessage({ type: 'tab', tab: this.tab });
@@ -71,7 +72,7 @@ export class DetailsPanel {
       else if (message.type === 'save') await this.save(message.text);
       else if (message.type === 'copy') {
         await vscode.env.clipboard.writeText(message.value);
-        vscode.window.setStatusBarMessage('Copied', 2000);
+        vscode.window.setStatusBarMessage(vscode.l10n.t('Copied'), 2000);
       }
     });
     panel.onDidDispose(() => {
@@ -87,7 +88,7 @@ export class DetailsPanel {
     if (!id || !panel) return;
     const info = this.model.container(id)?.info;
     if (!info) {
-      panel.webview.postMessage({ type: 'render', head: '<p>This container no longer exists.</p>', info: '' });
+      panel.webview.postMessage({ type: 'render', head: `<p>${escapeHtml(vscode.l10n.t('This container no longer exists.'))}</p>`, info: '' });
       this.stopLogs();
       return;
     }
@@ -136,7 +137,7 @@ export class DetailsPanel {
 
   private async save(text: string): Promise<void> {
     const name = this.model.container(this.current ?? '')?.info.name ?? 'container';
-    const target = await vscode.window.showSaveDialog({ defaultUri: vscode.Uri.file(`${name}.log`), filters: { Logs: ['log', 'txt'] } });
+    const target = await vscode.window.showSaveDialog({ defaultUri: vscode.Uri.file(`${name}.log`), filters: { [vscode.l10n.t('Logs')]: ['log', 'txt'] } });
     if (target) await vscode.workspace.fs.writeFile(target, Buffer.from(text, 'utf8'));
   }
 
