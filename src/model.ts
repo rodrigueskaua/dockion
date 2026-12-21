@@ -1,4 +1,5 @@
-import { listContainers, DockerError } from './docker';
+import { listContainers, listImages, listVolumes, DockerError } from './docker';
+import { imageName, ImageInfo, VolumeInfo, withImageUsers, withVolumeUsers } from './extras';
 import { ContainerInfo, DockerFailure } from './parse';
 import { ContainerNode, ProjectNode, Snapshot, STANDALONE } from './nodes';
 import { formatUsage, sumUsage, Usage, UsageText } from './stats';
@@ -23,6 +24,10 @@ export class Model {
   private listeners: Array<() => void> = [];
   private usageListeners: Array<() => void> = [];
   private usage = new Map<string, Usage>();
+  private extras = new Set<string>();
+  private shown = new Set<string>(['volumes', 'images']);
+  private volumes: VolumeInfo[] = [];
+  private images: ImageInfo[] = [];
   failure: DockerFailure | undefined;
   failureMessage: string | undefined;
 
@@ -64,6 +69,20 @@ export class Model {
     for (const listener of this.listeners) listener();
   }
 
+  setExtras(open: string[]): void {
+    const next = new Set(open.filter((kind) => kind === 'volumes' || kind === 'images'));
+    if (next.size === this.extras.size && [...next].every((kind) => this.extras.has(kind))) return;
+    this.extras = next;
+    void this.refresh();
+  }
+
+  setShown(list: string[]): void {
+    const next = new Set(list);
+    if (next.size === this.shown.size && [...next].every((kind) => this.shown.has(kind))) return;
+    this.shown = next;
+    void this.refresh();
+  }
+
   setFilter(value: string): void {
     this.filter = value.trim().toLowerCase();
     this.notify();
@@ -91,6 +110,8 @@ export class Model {
       this.failure = error instanceof DockerError ? error.kind : 'other';
       this.failureMessage = (error as Error).message;
     }
+    this.volumes = this.extras.has('volumes') && this.shown.has('volumes') && !this.failure ? await listVolumes().catch(() => []) : [];
+    this.images = this.extras.has('images') && this.shown.has('images') && !this.failure ? await listImages().catch(() => []) : [];
     this.notify();
   }
 
@@ -110,6 +131,13 @@ export class Model {
         )
       : this.containers;
     const projects = group(visible);
+    const matches = (name: string): boolean => !this.filter || name.toLowerCase().includes(this.filter);
+    const volumes = withVolumeUsers(this.volumes, this.containers)
+      .filter((volume) => matches(volume.name))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const images = withImageUsers(this.images, this.containers)
+      .filter((image) => matches(imageName(image)))
+      .sort((a, b) => imageName(a).localeCompare(imageName(b)));
     return {
       failure: this.failure,
       failureMessage: this.failureMessage,
@@ -118,6 +146,10 @@ export class Model {
       running: projects.filter((project) => project.running > 0),
       stopped: projects.filter((project) => project.running === 0),
       busy: new Set(this.busy),
+      volumes,
+      images,
+      extras: new Set(this.extras),
+      shown: new Set(this.shown),
     };
   }
 }

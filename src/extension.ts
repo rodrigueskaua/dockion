@@ -266,6 +266,15 @@ export function activate(context: vscode.ExtensionContext): void {
       model.setFilter(message.value ?? '');
       return;
     }
+    if (message.type === 'extras') {
+      model.setExtras(message.extras ?? []);
+      return;
+    }
+    if (message.type === 'copy' && message.value) {
+      await vscode.env.clipboard.writeText(message.value);
+      vscode.window.setStatusBarMessage(`Copied ${message.value.length > 40 ? `${message.value.slice(0, 40)}…` : message.value}`, 2000);
+      return;
+    }
     if (message.type === 'select' && message.id) {
       details.show(message.id);
       return;
@@ -278,6 +287,7 @@ export function activate(context: vscode.ExtensionContext): void {
       if (message.action === 'startDocker') startDocker();
       else if (message.action === 'refresh') reloadNow();
       else if (message.action === 'openSettings') vscode.commands.executeCommand('workbench.action.openSettings', 'dockion.dockerPath');
+      else if (message.action === 'customize') vscode.commands.executeCommand('workbench.action.openSettings', '@ext:rodrigueskaua.dockion');
       else if (message.action === 'install') openUrl('https://docs.docker.com/get-docker/');
       return;
     }
@@ -337,11 +347,15 @@ export function activate(context: vscode.ExtensionContext): void {
     usageTimer = undefined;
     model.setUsage(new Map());
   };
+  const syncShown = () =>
+    model.setShown([['volumes', 'showVolumes'], ['images', 'showImages']].filter(([, key]) => settings().get<boolean>(key, true)).map(([kind]) => kind));
+  syncShown();
   model.onChange(syncUsage);
   dockerView.onVisibility(syncUsage);
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration('dockion.showUsage')) syncUsage();
+      if (event.affectsConfiguration('dockion.showVolumes') || event.affectsConfiguration('dockion.showImages')) syncShown();
     }),
   );
 

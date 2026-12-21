@@ -5,13 +5,14 @@
   const saved = vscode.getState() || {};
   const open = new Set(saved.open || []);
   const closed = new Set(saved.closed || []);
+  const extras = new Set(saved.extras || []);
   let selected = saved.selected || '';
   let timer;
   let entered = false;
   const states = new Map();
   let usage = { containers: {}, projects: {} };
 
-  const persist = () => vscode.setState({ open: [...open], closed: [...closed], selected, filter: search.value });
+  const persist = () => vscode.setState({ open: [...open], closed: [...closed], extras: [...extras], selected, filter: search.value });
 
   const isOpen = (project) => {
     const name = project.dataset.name;
@@ -23,6 +24,14 @@
   const apply = () => {
     root.querySelectorAll('.project').forEach((project) => project.classList.toggle('collapsed', !isOpen(project)));
     root.querySelectorAll('.container').forEach((row) => row.classList.toggle('selected', row.dataset.id === selected));
+    root.querySelectorAll('.xtab').forEach((tab) => {
+      const on = extras.has(tab.dataset.extra);
+      tab.classList.toggle('on', on);
+      tab.setAttribute('aria-expanded', String(on));
+    });
+    root.querySelectorAll('.xpanel').forEach((panel) => {
+      panel.hidden = !extras.has(panel.dataset.extra);
+    });
   };
 
   const index = (rows) => rows.forEach((row, position) => row.style.setProperty('--i', Math.min(position, 6)));
@@ -82,6 +91,22 @@
       vscode.postMessage({ type: 'global', action: global.dataset.global });
       return;
     }
+    const xtab = target.closest('.xtab');
+    if (xtab) {
+      const kind = xtab.dataset.extra;
+      const wasOpen = extras.has(kind);
+      extras.clear();
+      if (!wasOpen) extras.add(kind);
+      apply();
+      persist();
+      vscode.postMessage({ type: 'extras', extras: [...extras] });
+      return;
+    }
+    const copy = target.closest('[data-copy]');
+    if (copy) {
+      vscode.postMessage({ type: 'copy', value: copy.dataset.copy });
+      return;
+    }
     const chip = target.closest('[data-url]');
     if (chip) {
       vscode.postMessage({ type: 'url', url: chip.dataset.url });
@@ -128,6 +153,20 @@
     }
   });
 
+  const clearSearch = () => {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    search.focus();
+  };
+  document.getElementById('clear').addEventListener('click', clearSearch);
+  document.getElementById('gear').addEventListener('click', () => vscode.postMessage({ type: 'global', action: 'customize' }));
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && search.value !== '') {
+      event.preventDefault();
+      clearSearch();
+    }
+  });
+
   search.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -137,5 +176,5 @@
   });
 
 
-  vscode.postMessage({ type: 'ready', filter: search.value });
+  vscode.postMessage({ type: 'ready', filter: search.value, extras: [...extras] });
 })();

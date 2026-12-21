@@ -1,3 +1,4 @@
+import { ImageInfo, VolumeInfo } from './extras';
 import { ContainerInfo, DockerFailure } from './parse';
 
 export const STANDALONE = 'Standalone';
@@ -37,4 +38,8 @@ export interface Snapshot {
   running: ProjectNode[];
   stopped: ProjectNode[];
   busy: ReadonlySet<string>;
+  volumes: VolumeInfo[];
+  images: ImageInfo[];
+  extras: ReadonlySet<string>;
+  shown: ReadonlySet<string>;
 }

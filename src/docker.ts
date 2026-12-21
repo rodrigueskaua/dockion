@@ -3,6 +3,7 @@ import { existsSync } from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { ImageInfo, parseImage, parseVolume, VolumeInfo } from './extras';
 import { classifyFailure, ContainerInfo, DockerFailure, parseContainer } from './parse';
 import { parseStats, Usage } from './stats';
 
@@ -46,6 +47,16 @@ export const listContainers = async (): Promise<ContainerInfo[]> => {
     .map((line) => parseContainer(JSON.parse(line)));
 };
 
+const rows = (output: string): Array<Record<string, string>> =>
+  output
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((line) => JSON.parse(line));
+
+export const listVolumes = async (): Promise<VolumeInfo[]> => rows(await run(['volume', 'ls', '--format', '{{json .}}'], undefined, 15000)).map(parseVolume);
+
+export const listImages = async (): Promise<ImageInfo[]> => rows(await run(['image', 'ls', '--format', '{{json .}}'], undefined, 15000)).map(parseImage);
+
 export const listStats = async (): Promise<Map<string, Usage>> =>
   parseStats(await run(['stats', '--no-stream', '--no-trunc', '--format', '{{json .}}'], undefined, 15000));
 
@@ -59,7 +70,7 @@ export const isDockerUp = async (): Promise<boolean> => {
 };
 
 export const watchEvents = (onEvent: () => void, onClose: () => void): ChildProcess => {
-  const child = spawn(dockerPath(), ['events', '--format', '{{json .}}', '--filter', 'type=container'], { env: dockerEnv() });
+  const child = spawn(dockerPath(), ['events', '--format', '{{json .}}', '--filter', 'type=container', '--filter', 'type=volume', '--filter', 'type=image'], { env: dockerEnv() });
   child.stdout.on('data', onEvent);
   child.on('error', onClose);
   child.on('close', onClose);

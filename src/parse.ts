@@ -1,3 +1,5 @@
+import { parseMounts } from './extras';
+
 export interface PortMapping {
   host: number;
   container: number;
@@ -15,6 +17,7 @@ export interface ContainerInfo {
   service: string | undefined;
   workingDir: string | undefined;
   configFiles: string[];
+  mounts: string[];
 }
 
 const NON_WEB_PORTS = new Set([
@@ -73,6 +76,7 @@ export const parseContainer = (row: Record<string, string>): ContainerInfo => {
     service: labels['com.docker.compose.service'],
     workingDir: labels['com.docker.compose.project.working_dir'],
     configFiles: (labels['com.docker.compose.project.config_files'] ?? '').split(',').filter(Boolean),
+    mounts: parseMounts(row.Mounts ?? ''),
   };
 };
 
