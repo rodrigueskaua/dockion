@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import { ChildProcess } from 'child_process';
-import { detectEngines, DockerError, dockerPath, Engine, isDockerUp, run, watchEvents, waitForDocker } from './docker';
+import { detectEngines, DockerError, dockerPath, Engine, isDockerUp, listStats, run, watchEvents, waitForDocker } from './docker';
 import { portUrl, webPorts } from './parse';
 import { ContainerNode, Model, ProjectNode } from './model';
 import { DetailsPanel } from './details';
@@ -305,6 +305,46 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const dockerView = new DockerView(context.extensionUri, model, handle);
 
+  let usageTimer: NodeJS.Timeout | undefined;
+  let polling = false;
+  const wantUsage = () => settings().get<boolean>('showUsage', true) && dockerView.visible && model.failure === undefined && model.runningCount() > 0;
+  const scheduleUsage = (delay: number) => {
+    if (usageTimer || polling || disposed || !wantUsage()) return;
+    usageTimer = setTimeout(tickUsage, delay);
+  };
+  const tickUsage = async () => {
+    usageTimer = undefined;
+    if (disposed || polling) return;
+    if (!wantUsage()) {
+      model.setUsage(new Map());
+      return;
+    }
+    polling = true;
+    try {
+      model.setUsage(await listStats());
+    } catch {
+      model.setUsage(new Map());
+    }
+    polling = false;
+    scheduleUsage(3000);
+  };
+  const syncUsage = () => {
+    if (wantUsage()) {
+      scheduleUsage(400);
+      return;
+    }
+    clearTimeout(usageTimer);
+    usageTimer = undefined;
+    model.setUsage(new Map());
+  };
+  model.onChange(syncUsage);
+  dockerView.onVisibility(syncUsage);
+  context.subscriptions.push(
+    vscode.workspace.onDidChangeConfiguration((event) => {
+      if (event.affectsConfiguration('dockion.showUsage')) syncUsage();
+    }),
+  );
+
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('dockion.containers', dockerView, { webviewOptions: { retainContextWhenHidden: true } }), {
     dispose: () => {
       disposed = true;
@@ -312,6 +352,7 @@ export function activate(context: vscode.ExtensionContext): void {
       events?.kill();
       clearTimeout(refreshTimer);
       clearTimeout(retryTimer);
+      clearTimeout(usageTimer);
     },
   });
   reloadNow();

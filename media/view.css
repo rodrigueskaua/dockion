@@ -33,7 +33,37 @@ body { margin: 0; padding: 0 0 24px; font-family: var(--vscode-font-family); fon
 .row.selected .dot { border-color: var(--vscode-list-inactiveSelectionBackground); }
 .dot.up { background: var(--vscode-testing-iconPassed, var(--vscode-charts-green, #22c55e)); }
 .dot.down { background: var(--vscode-testing-iconFailed, var(--vscode-charts-red, #ef4444)); }
-.txt { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+.txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; min-width: 0; flex: 1; row-gap: 1px; }
+.txt > .name, .txt > .line, .txt > .sub { grid-column: 1; }
+.txt > .line, .txt > .sub { grid-row: 2; }
+.txt > .name { grid-row: 1; }
+.stat { grid-column: 2; grid-row: 2; display: flex; font-size: calc(var(--vscode-font-size, 13px) - 2px); line-height: 1.3; color: var(--vscode-descriptionForeground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat[hidden] { display: none; }
+.stat .mem { min-width: 6ch; text-align: right; }
+.stat .cpu, .stat .meter, .state { display: none; }
+.stat.total { color: var(--vscode-foreground); }
+.stat.total .mem, .stat.total .cpu { opacity: 0.85; }
+.txt > .name { grid-column: 1 / -1; }
+@media (min-width: 480px) {
+  .txt > .name { grid-column: 1; }
+  .stat { grid-row: 1 / span 2; align-self: center; display: grid; grid-template-columns: 7ch 5ch 56px; column-gap: 14px; align-items: center; }
+  .stat[hidden] { display: none; }
+  .stat .cpu, .stat .meter { display: block; }
+  .stat .cpu { text-align: right; }
+  .meter { height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--vscode-foreground) 14%, transparent); }
+  .meter i { display: block; height: 100%; width: max(var(--w, 0%), 6px); border-radius: inherit; background: var(--vscode-charts-green, #3fb950); transition: width 600ms var(--ease), background-color 200ms var(--ease); }
+  .stat[data-load="mid"] .meter i { background: var(--vscode-charts-orange, #d29922); }
+  .stat[data-load="high"] .meter i { background: var(--vscode-charts-red, #f85149); }
+  .state { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; padding: 1px 12px; border-radius: 999px; font-size: calc(var(--vscode-font-size, 13px) - 2px); line-height: 18px; color: var(--vscode-descriptionForeground); background: color-mix(in srgb, var(--vscode-foreground) 10%, transparent); }
+  .project { margin: 8px 6px; border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.25)); border-radius: 12px; background: color-mix(in srgb, var(--vscode-foreground) 3%, transparent); overflow: hidden; }
+  .project .row { margin-left: 2px; margin-right: 2px; }
+  .children { margin-left: 18px; }
+  .acts { position: relative; padding-left: 12px; margin-left: 4px; }
+  .acts::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: color-mix(in srgb, var(--vscode-foreground) 14%, transparent); }
+  .children .row + .row { border-top: 1px solid color-mix(in srgb, var(--vscode-foreground) 8%, transparent); border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+@media (max-width: 220px) { .stat, .state { display: none; } }
+@media (max-width: 479px) { .line:has(.chip) .sub { display: none; } }
 .line { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .line .sub { min-width: 0; }
 .name { line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

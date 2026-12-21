@@ -1,6 +1,7 @@
 import { listContainers, DockerError } from './docker';
 import { ContainerInfo, DockerFailure } from './parse';
 import { ContainerNode, ProjectNode, Snapshot, STANDALONE } from './nodes';
+import { formatUsage, sumUsage, Usage, UsageText } from './stats';
 
 export { ContainerNode, ProjectNode, Snapshot, STANDALONE };
 
@@ -20,11 +21,43 @@ export class Model {
   private filter = '';
   private busy = new Set<string>();
   private listeners: Array<() => void> = [];
+  private usageListeners: Array<() => void> = [];
+  private usage = new Map<string, Usage>();
   failure: DockerFailure | undefined;
   failureMessage: string | undefined;
 
   onChange(listener: () => void): void {
     this.listeners.push(listener);
+  }
+
+  onUsage(listener: () => void): void {
+    this.usageListeners.push(listener);
+  }
+
+  setUsage(usage: Map<string, Usage>): void {
+    const same = usage.size === this.usage.size && [...usage].every(([id, value]) => {
+      const old = this.usage.get(id);
+      return old !== undefined && old.cpu === value.cpu && old.memory === value.memory;
+    });
+    if (same) return;
+    this.usage = usage;
+    for (const listener of this.usageListeners) listener();
+  }
+
+  runningCount(): number {
+    return this.containers.filter((container) => container.state === 'running').length;
+  }
+
+  usageText(): { containers: Record<string, UsageText>; projects: Record<string, UsageText> } {
+    const containers: Record<string, UsageText> = {};
+    const projects: Record<string, UsageText> = {};
+    for (const project of group(this.containers)) {
+      const known = project.containers.filter((container) => this.usage.has(container.id));
+      for (const container of known) containers[container.id] = formatUsage(this.usage.get(container.id)!);
+      const total = sumUsage(known.map((container) => this.usage.get(container.id)!));
+      if (total) projects[project.name] = formatUsage(total);
+    }
+    return { containers, projects };
   }
 
   private notify(): void {

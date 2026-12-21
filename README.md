@@ -21,6 +21,7 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 - Containers grouped by Compose project, with **Running** and **Stopped** sections and a search box
 - A logo for each image (more than 90, from MySQL and Redis to Jenkins and Ollama), a letter badge for images without one, and a green or red status dot
 - Published ports as chips: click one to open it in the browser
+- Memory and CPU for each running container and the total for each project. In a wide view they show as aligned columns with a small CPU bar
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
 - Live logs in the details panel, with filter, wrap, timestamps and follow. They can also open in the integrated terminal, and so can a shell.
@@ -65,6 +66,7 @@ It is also on the [Marketplace](https://marketplace.visualstudio.com/items?itemN
 |---|---|---|
 | `dockion.dockerPath` | `docker` | Path to the docker executable |
 | `dockion.promptToStartDocker` | `true` | Offer to start Docker when it is not running |
+| `dockion.showUsage` | `true` | Show memory and CPU use for running containers and the total for each project. dockion asks Docker for it every few seconds while the view is open |
 | `dockion.terminalLocation` | `editor` | Open shells and terminal logs beside the details panel (`editor`) or in the bottom panel (`panel`) |
 
 ## Troubleshooting

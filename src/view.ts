@@ -15,6 +15,7 @@ export interface ViewMessage {
 export class DockerView implements vscode.WebviewViewProvider {
   private view: vscode.WebviewView | undefined;
   private brandBase = '';
+  private visibility: Array<() => void> = [];
 
   constructor(
     private readonly extensionUri: vscode.Uri,
@@ -22,6 +23,15 @@ export class DockerView implements vscode.WebviewViewProvider {
     private readonly onMessage: (message: ViewMessage) => void,
   ) {
     model.onChange(() => this.render());
+    model.onUsage(() => this.postUsage());
+  }
+
+  get visible(): boolean {
+    return this.view?.visible ?? false;
+  }
+
+  onVisibility(listener: () => void): void {
+    this.visibility.push(listener);
   }
 
   resolveWebviewView(view: vscode.WebviewView): void {
@@ -44,11 +54,21 @@ export class DockerView implements vscode.WebviewViewProvider {
       if (message.type === 'ready') {
         this.model.setFilter(message.filter ?? '');
         this.render();
+        this.postUsage();
         return;
       }
       this.onMessage(message);
     });
-    view.onDidDispose(() => (this.view = undefined));
+    view.onDidChangeVisibility(() => this.visibility.forEach((listener) => listener()));
+    view.onDidDispose(() => {
+      this.view = undefined;
+      this.visibility.forEach((listener) => listener());
+    });
+    this.visibility.forEach((listener) => listener());
+  }
+
+  postUsage(): void {
+    this.view?.webview.postMessage({ type: 'usage', ...this.model.usageText() });
   }
 
   render(): void {

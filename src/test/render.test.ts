@@ -81,3 +81,10 @@ test('rows are not pending when nothing is busy', () => {
   const html = renderBody(snapshot({ running: [new ProjectNode('backend', [info({})])] }), brandUrl);
   assert.doesNotMatch(html, /pending|aria-busy/);
 });
+
+test('leaves a place for usage on running containers and projects only', () => {
+  const stopped = info({ id: 'def', state: 'exited', service: 'db', image: 'postgres:16', ports: [] });
+  const html = renderBody(snapshot({ running: [new ProjectNode('backend', [info({}), stopped])] }), brandUrl);
+  assert.equal((html.match(/class="stat"/g) ?? []).length, 1);
+  assert.equal((html.match(/class="stat total"/g) ?? []).length, 1);
+});

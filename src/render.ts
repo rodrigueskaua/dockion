@@ -42,7 +42,7 @@ const containerRow = (info: ContainerInfo, brandUrl: BrandUrl, busy: boolean): s
   return (
     `<div class="row container${running ? '' : ' stopped'}${busy ? ' pending' : ''}"${busy ? ' aria-busy="true"' : ''} tabindex="0" data-kind="container" data-id="${escapeHtml(info.id)}" title="${escapeHtml(`${info.name}\n${info.status}`)}">` +
     `<span class="ico ${iconClass(icon)}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
-    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span></span>` +
+    `<span class="txt"><span class="name">${escapeHtml(info.service ?? info.name)}</span><span class="line">${chips}<span class="sub">${escapeHtml(info.image)}</span></span>${running ? '<span class="stat"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span>' : '<span class="state">Stopped</span>'}</span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>`
   );
@@ -63,7 +63,7 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
     `<div class="row phead${pending ? ' pending' : ''}"${pending ? ' aria-busy="true"' : ''} tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
     `<span class="chev">${glyphs.chevron}</span>` +
     `<span class="pico">${projectSvg()}</span>` +
-    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span></span>` +
+    `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${project.running}/${project.containers.length} running</span><span class="stat total"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>` +
     `<div class="children">${project.containers.map((container) => containerRow(container, brandUrl, busy.has(container.id))).join('')}</div>` +

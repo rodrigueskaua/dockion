@@ -4,6 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { classifyFailure, ContainerInfo, DockerFailure, parseContainer } from './parse';
+import { parseStats, Usage } from './stats';
 
 export class DockerError extends Error {
   constructor(
@@ -25,9 +26,9 @@ export const dockerEnv = (): NodeJS.ProcessEnv => {
   return { ...process.env, PATH: [...extra, process.env.PATH ?? ''].join(path.delimiter) };
 };
 
-export const run = (args: string[], cwd?: string): Promise<string> =>
+export const run = (args: string[], cwd?: string, timeout?: number): Promise<string> =>
   new Promise((resolve, reject) => {
-    execFile(dockerPath(), args, { cwd, env: dockerEnv(), maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+    execFile(dockerPath(), args, { cwd, env: dockerEnv(), maxBuffer: 64 * 1024 * 1024, timeout }, (error, stdout, stderr) => {
       if (error) {
         const message = (stderr || error.message).trim();
         reject(new DockerError(message, classifyFailure(message, (error as NodeJS.ErrnoException).code)));
@@ -44,6 +45,9 @@ export const listContainers = async (): Promise<ContainerInfo[]> => {
     .filter((line) => line.trim().length > 0)
     .map((line) => parseContainer(JSON.parse(line)));
 };
+
+export const listStats = async (): Promise<Map<string, Usage>> =>
+  parseStats(await run(['stats', '--no-stream', '--no-trunc', '--format', '{{json .}}'], undefined, 15000));
 
 export const isDockerUp = async (): Promise<boolean> => {
   try {

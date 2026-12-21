@@ -9,6 +9,7 @@
   let timer;
   let entered = false;
   const states = new Map();
+  let usage = { containers: {}, projects: {} };
 
   const persist = () => vscode.setState({ open: [...open], closed: [...closed], selected, filter: search.value });
 
@@ -31,6 +32,22 @@
     root.querySelectorAll('.pending .ico, .pending .pico').forEach((element) => element.style.setProperty('--spin-offset', offset));
   };
 
+  const fill = (stat, value) => {
+    if (!stat) return;
+    stat.hidden = !value;
+    if (!value) return;
+    stat.querySelector('.mem').textContent = value.memory;
+    stat.querySelector('.cpu').textContent = value.cpu;
+    stat.querySelector('.meter').style.setProperty('--w', `${value.level}%`);
+    stat.dataset.load = value.level >= 85 ? 'high' : value.level >= 60 ? 'mid' : 'low';
+    stat.title = `Memory ${value.memory}, CPU ${value.cpu}`;
+  };
+
+  const applyUsage = () => {
+    root.querySelectorAll('.container').forEach((row) => fill(row.querySelector('.stat'), usage.containers[row.dataset.id]));
+    root.querySelectorAll('.project').forEach((project) => fill(project.querySelector('.phead .stat'), usage.projects[project.dataset.name]));
+  };
+
   search.value = saved.filter || '';
 
   window.addEventListener('message', (event) => {
@@ -38,6 +55,7 @@
       const previous = new Map(states);
       root.innerHTML = event.data.html;
       apply();
+      applyUsage();
       index([...root.querySelectorAll('.row')]);
       states.clear();
       root.querySelectorAll('.container').forEach((row) => {
@@ -51,6 +69,9 @@
         setTimeout(() => root.classList.remove('enter'), 700);
       }
       stamp();
+    } else if (event.data.type === 'usage') {
+      usage = { containers: event.data.containers || {}, projects: event.data.projects || {} };
+      applyUsage();
     }
   });
 
