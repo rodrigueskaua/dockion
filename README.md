@@ -1,0 +1,102 @@
+# dockion
+
+[![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square)](LICENSE)
+
+Your Docker containers in the VS Code sidebar, grouped by Compose project.
+
+![Containers grouped by Compose project in the sidebar, with the details of one container open](images/overview-dark.png)
+
+## About
+
+I made dockion for the small things I kept opening Docker Desktop for: checking what is running, opening a port, reading a log, starting or stopping a project.
+
+The container view of Microsoft's [Container Tools](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) extension can do these too. I wanted a simpler interface, closer to the container list in OrbStack, with projects first and the less common buttons out of the way. dockion is small on purpose. It does not replace Container Tools, which does a lot more (Dockerfiles, registries, debugging), and the two work side by side.
+
+## Features
+
+- Containers grouped by Compose project, with **Running** and **Stopped** sections and a search box
+- A brand icon for each image (MySQL, Redis, Node.js, PHP, PostgreSQL and more) and a green or red status dot
+- Published ports as chips: click one to open it in the browser
+- Start, stop and restart a container, or run Compose up, stop and restart for a whole project
+- A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
+- Live logs in the details panel, with filter, wrap, timestamps and follow. They can also open in the integrated terminal, and so can a shell.
+- Copy the URL or the container id, inspect, open the Compose file or the project folder, all from the more menu
+- Offers to start Docker when it is not running (OrbStack, Docker Desktop, Colima and systemd)
+- Updates from `docker events`, without polling
+- No destructive actions: dockion never removes a container and never runs `compose down`
+
+![Live logs of a container in the details panel](images/logs-dark.png)
+
+It follows your color theme.
+
+![The same views in a light theme](images/overview-light.png)
+
+## Requirements
+
+- VS Code 1.90 or later
+- A working `docker` CLI. dockion only talks to the CLI, so it should work with Docker Desktop, OrbStack, Colima and similar setups.
+
+If VS Code cannot find `docker`, set `dockion.dockerPath`.
+
+## Installation
+
+Download the `.vsix` and install it:
+
+```
+code --install-extension dockion-0.2.0.vsix
+```
+
+Or open the Extensions view, choose **Install from VSIX...** from the `...` menu and pick the file.
+
+## Usage
+
+1. Click the dockion icon in the Activity Bar.
+2. Hover a container to see its buttons. The `...` menu holds the less common actions.
+3. Click a container to open its details.
+4. Click a port chip to open that address in the browser.
+
+## Settings
+
+| Setting | Default | Description |
+|---|---|---|
+| `dockion.dockerPath` | `docker` | Path to the docker executable |
+| `dockion.promptToStartDocker` | `true` | Offer to start Docker when it is not running |
+| `dockion.terminalLocation` | `editor` | Open shells and terminal logs beside the details panel (`editor`) or in the bottom panel (`panel`) |
+
+## Troubleshooting
+
+**The view says Docker is not running.** Start Docker, or accept the prompt.
+
+**`docker` is not found.** VS Code started from the Dock or the Start menu may not have your shell `PATH`. Set `dockion.dockerPath` to the full path, for example the result of `which docker`.
+
+**A container is missing.** Containers without Compose labels appear under their own group. Use the search box to filter by name, image, project or service.
+
+## Development
+
+```
+npm install
+npm run build
+```
+
+Open the folder in VS Code and press F5 to launch an Extension Development Host.
+
+```
+npm run typecheck
+npm test
+npm run package
+```
+
+## Roadmap
+
+- A warning when a published port is already used by another project
+- Volumes and images views
+- CPU and memory per container
+
+## Third-party notices
+
+The brand icons come from [devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). The names and logos belong to their respective owners. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+[MIT](LICENSE)
