@@ -283,6 +283,13 @@
     jump.hidden = true;
   });
 
+  filterInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || filterInput.value === '') return;
+    event.preventDefault();
+    filterInput.value = '';
+    filterInput.dispatchEvent(new Event('input'));
+  });
+
   filterInput.addEventListener('input', () => {
     filter = filterInput.value.trim().toLowerCase();
     for (const entry of entries) entry.el.hidden = filter !== '' && !entry.plain.includes(filter);
@@ -315,6 +322,12 @@
       tab = tabButton.dataset.tab;
       applyTab(changed);
       vscode.postMessage({ type: 'tab', tab });
+      return;
+    }
+    if (target.closest('[data-clearfilter]')) {
+      filterInput.value = '';
+      filterInput.dispatchEvent(new Event('input'));
+      filterInput.focus();
       return;
     }
     const toggle = target.closest('[data-toggle]');
