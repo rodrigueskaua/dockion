@@ -2,7 +2,7 @@
   "name": "dockion",
   "displayName": "dockion - Docker Containers & Compose",
   "description": "Docker containers and Compose projects in the sidebar: start, stop, ports, logs and details. Works with Docker Desktop, OrbStack and Colima.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "rodrigueskaua",
   "icon": "media/icon.png",
   "license": "MIT",
@@ -302,6 +302,7 @@
     "esbuild": "^0.28.2",
     "typescript": "^5.5.0"
   },
+  "qna": "https://github.com/rodrigueskaua/dockion/issues",
   "galleryBanner": {
     "color": "#EAF0F9",
     "theme": "light"
