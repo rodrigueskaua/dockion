@@ -1,0 +1,76 @@
+import { listContainers, DockerError } from './docker';
+import { ContainerInfo, DockerFailure } from './parse';
+import { ContainerNode, ProjectNode, Snapshot, STANDALONE } from './nodes';
+
+export { ContainerNode, ProjectNode, Snapshot, STANDALONE };
+
+const group = (containers: ContainerInfo[]): ProjectNode[] => {
+  const groups = new Map<string, ContainerInfo[]>();
+  for (const container of containers) {
+    const key = container.project ?? STANDALONE;
+    groups.set(key, [...(groups.get(key) ?? []), container]);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => (a === STANDALONE ? 1 : b === STANDALONE ? -1 : a.localeCompare(b)))
+    .map(([name, items]) => new ProjectNode(name, items.sort((a, b) => (a.service ?? a.name).localeCompare(b.service ?? b.name))));
+};
+
+export class Model {
+  private containers: ContainerInfo[] = [];
+  private filter = '';
+  private listeners: Array<() => void> = [];
+  failure: DockerFailure | undefined;
+  failureMessage: string | undefined;
+
+  onChange(listener: () => void): void {
+    this.listeners.push(listener);
+  }
+
+  private notify(): void {
+    for (const listener of this.listeners) listener();
+  }
+
+  setFilter(value: string): void {
+    this.filter = value.trim().toLowerCase();
+    this.notify();
+  }
+
+  async refresh(): Promise<void> {
+    try {
+      this.containers = await listContainers();
+      this.failure = undefined;
+      this.failureMessage = undefined;
+    } catch (error) {
+      this.containers = [];
+      this.failure = error instanceof DockerError ? error.kind : 'other';
+      this.failureMessage = (error as Error).message;
+    }
+    this.notify();
+  }
+
+  container(id: string): ContainerNode | undefined {
+    const info = this.containers.find((item) => item.id === id);
+    return info ? new ContainerNode(info) : undefined;
+  }
+
+  project(name: string): ProjectNode | undefined {
+    return group(this.containers).find((project) => project.name === name);
+  }
+
+  snapshot(): Snapshot {
+    const visible = this.filter
+      ? this.containers.filter((container) =>
+          [container.name, container.image, container.project ?? '', container.service ?? ''].some((field) => field.toLowerCase().includes(this.filter)),
+        )
+      : this.containers;
+    const projects = group(visible);
+    return {
+      failure: this.failure,
+      failureMessage: this.failureMessage,
+      total: this.containers.length,
+      filter: this.filter,
+      running: projects.filter((project) => project.running > 0),
+      stopped: projects.filter((project) => project.running === 0),
+    };
+  }
+}
