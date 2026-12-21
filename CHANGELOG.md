@@ -2,6 +2,19 @@
 
 All notable changes to dockion are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- More than 90 logos, including Jenkins, GitLab, Ollama, Mailpit, Nextcloud and Jellyfin
+- Images without a logo get a letter badge instead of the generic whale
+
+### Changed
+
+- Images are matched by their repository name, so `ubuntu` no longer shows the Node.js logo and `node-exporter` shows Prometheus
+- Logos are centered and sized by how solid they are, and sit a little larger inside the circle
+- Logos with weak contrast get a light or dark plate that follows the theme
+
 ## [0.2.1] - 2026-12-21
 
 ### Changed
