@@ -36,6 +36,11 @@
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "contributes": {
     "viewsContainers": {
       "activitybar": [
@@ -264,6 +269,7 @@
         "dockion.dockerPath": {
           "type": "string",
           "default": "docker",
+          "scope": "machine",
           "description": "%config.dockerPath.description%"
         },
         "dockion.promptToStartDocker": {
