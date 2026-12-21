@@ -17,6 +17,15 @@ describe('manifest', () => {
   });
 });
 
+describe('store name', () => {
+  it('keeps the product name in every language', () => {
+    for (const file of ['package.nls.json', 'package.nls.pt-br.json']) {
+      const strings = JSON.parse(readFileSync(join(__dirname, '..', '..', file), 'utf8'));
+      assert.match(strings.displayName, /^dockion\b/, file);
+    }
+  });
+});
+
 describe('isWebUrl', () => {
   it('accepts http and https addresses', () => {
     assert.equal(isWebUrl('http://localhost:8080'), true);

@@ -1,6 +1,6 @@
 {
-  "displayName": "  - Containers Docker e Compose",
-  "description": "Containers Docker e projetos Compose na barra lateral: iniciar, parar, portas, logs e detalhes. Funciona com Docker Desktop, OrbStack e Colima.",
+  "displayName": "dockion - Containers Docker e Compose",
+  "description": "Containers Docker e projetos Compose na barra lateral: iniciar, parar, portas, logs, CPU e memória, volumes e imagens. Funciona com Docker Desktop, OrbStack e Colima.",
   "command.refresh.title": "Atualizar",
   "command.startDocker.title": "Iniciar o Docker",
   "command.start.title": "Iniciar",

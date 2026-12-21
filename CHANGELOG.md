@@ -4,6 +4,14 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- The Portuguese store name had lost the word dockion and showed as " - Containers Docker e Compose"
+
+### Changed
+
+- More search tags on the Marketplace and Open VSX: container, docker-compose, docker logs, sidebar, tools and multi-root ready
+
 ### Security
 
 - `dockion.dockerPath` can only be set in your user settings. A project can no longer choose which program dockion runs through its `.vscode/settings.json`
