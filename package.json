@@ -6,6 +6,17 @@
   "publisher": "rodrigueskaua",
   "icon": "media/icon.png",
   "license": "MIT",
+  "author": {
+    "name": "Kauã F. N. Rodrigues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rodrigueskaua/dockion.git"
+  },
+  "homepage": "https://github.com/rodrigueskaua/dockion#readme",
+  "bugs": {
+    "url": "https://github.com/rodrigueskaua/dockion/issues"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
