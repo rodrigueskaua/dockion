@@ -62,6 +62,13 @@ code { font-family: var(--vscode-editor-font-family); font-size: 12px; }
 #log.hide-ts .ts { display: none; }
 .line.lv-error { border-left-color: var(--vscode-editorError-foreground, var(--vscode-errorForeground)); background: color-mix(in srgb, var(--vscode-editorError-foreground, var(--vscode-errorForeground)) 8%, transparent); }
 .line.lv-warn { border-left-color: var(--vscode-editorWarning-foreground, var(--vscode-charts-yellow)); background: color-mix(in srgb, var(--vscode-editorWarning-foreground, var(--vscode-charts-yellow)) 7%, transparent); }
+.line.json { cursor: pointer; }
+.msg.pretty { white-space: pre-wrap; }
+.jk { color: var(--vscode-debugTokenExpression-name, var(--vscode-symbolIcon-propertyForeground, #9cdcfe)); }
+.js { color: var(--vscode-debugTokenExpression-string, #ce9178); }
+.jn { color: var(--vscode-debugTokenExpression-number, #b5cea8); }
+.jb { color: var(--vscode-debugTokenExpression-boolean, #569cd6); }
+.jp { color: var(--vscode-descriptionForeground); }
 .line.meta { color: var(--vscode-descriptionForeground); font-style: italic; }
 .b { font-weight: 700; }
 .c30, .c90 { color: var(--vscode-terminal-ansiBlack, var(--vscode-descriptionForeground)); }

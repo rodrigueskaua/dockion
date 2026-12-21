@@ -7,6 +7,7 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 ### Added
 
 - Memory and CPU for each running container and for each project, with a CPU bar when the view is wide (setting `dockion.showUsage`)
+- JSON log lines are colored and tinted by level, and a click opens them as formatted JSON
 - More than 90 logos, including Jenkins, GitLab, Ollama, Mailpit, Nextcloud and Jellyfin
 - Images without a logo get a letter badge instead of the generic whale
 

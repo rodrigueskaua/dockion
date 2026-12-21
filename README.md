@@ -24,7 +24,7 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 - Memory and CPU for each running container and the total for each project. In a wide view they show as aligned columns with a small CPU bar
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
-- Live logs in the details panel, with filter, wrap, timestamps and follow. They can also open in the integrated terminal, and so can a shell.
+- Live logs in the details panel, with filter, wrap, timestamps and follow. JSON log lines are colored, tinted by level, and open as formatted JSON when you click them. They can also open in the integrated terminal, and so can a shell.
 - Copy the URL or the container id, inspect, open the Compose file or the project folder, all from the more menu
 - Offers to start Docker when it is not running (OrbStack, Docker Desktop, Colima and systemd)
 - Updates from `docker events`, without polling
