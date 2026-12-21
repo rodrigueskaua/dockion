@@ -53,7 +53,7 @@ code { font-family: var(--vscode-editor-font-family); font-size: 12px; }
 #log { flex: 1; min-width: 0; overflow: auto; padding: 8px 0; border-radius: 10px; background: var(--vscode-terminal-background, var(--vscode-editor-background)); border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.25)); font-family: var(--vscode-editor-font-family); font-size: var(--vscode-editor-font-size, 12px); line-height: 1.55; outline: none; }
 #log:focus-visible { border-color: var(--vscode-focusBorder); }
 .line { display: flex; gap: 12px; padding: 0 14px; border-left: 2px solid transparent; white-space: pre-wrap; overflow-wrap: anywhere; }
-.line:hover { background: var(--vscode-list-hoverBackground); }
+.line:hover { background: color-mix(in srgb, var(--vscode-foreground) 6%, transparent); }
 .line[hidden] { display: none; }
 .line .ts { flex: none; color: var(--vscode-descriptionForeground); opacity: 0.8; user-select: none; }
 .line .msg { flex: 1; min-width: 0; }
@@ -88,7 +88,7 @@ code { font-family: var(--vscode-editor-font-family); font-size: 12px; }
 .fold { margin: 6px 0; border-radius: 10px; }
 .fold > summary { display: flex; align-items: center; gap: 8px; padding: 8px 4px; cursor: pointer; list-style: none; color: var(--vscode-foreground); border-radius: 8px; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary:hover { background: var(--vscode-list-hoverBackground); }
+.fold > summary:hover { background: color-mix(in srgb, var(--vscode-foreground) 6%, transparent); }
 .fold > summary:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 .fchev { width: 14px; height: 14px; flex: none; opacity: 0.7; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 6 6 6-6 6'/></svg>") center / contain no-repeat; transition: transform 0.12s; }
 .fold[open] > summary .fchev { transform: rotate(90deg); }
