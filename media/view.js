@@ -5,12 +5,14 @@
   const saved = vscode.getState() || {};
   const open = new Set(saved.open || []);
   const closed = new Set(saved.closed || []);
+  const extras = new Set(saved.extras || []);
   let selected = saved.selected || '';
   let timer;
   let entered = false;
   const states = new Map();
+  let usage = { containers: {}, projects: {} };
 
-  const persist = () => vscode.setState({ open: [...open], closed: [...closed], selected, filter: search.value });
+  const persist = () => vscode.setState({ open: [...open], closed: [...closed], extras: [...extras], selected, filter: search.value });
 
   const isOpen = (project) => {
     const name = project.dataset.name;
@@ -22,6 +24,14 @@
   const apply = () => {
     root.querySelectorAll('.project').forEach((project) => project.classList.toggle('collapsed', !isOpen(project)));
     root.querySelectorAll('.container').forEach((row) => row.classList.toggle('selected', row.dataset.id === selected));
+    root.querySelectorAll('.xtab').forEach((tab) => {
+      const on = extras.has(tab.dataset.extra);
+      tab.classList.toggle('on', on);
+      tab.setAttribute('aria-expanded', String(on));
+    });
+    root.querySelectorAll('.xpanel').forEach((panel) => {
+      panel.hidden = !extras.has(panel.dataset.extra);
+    });
   };
 
   const index = (rows) => rows.forEach((row, position) => row.style.setProperty('--i', Math.min(position, 6)));
@@ -31,6 +41,22 @@
     root.querySelectorAll('.pending .ico, .pending .pico').forEach((element) => element.style.setProperty('--spin-offset', offset));
   };
 
+  const fill = (stat, value) => {
+    if (!stat) return;
+    stat.hidden = !value;
+    if (!value) return;
+    stat.querySelector('.mem').textContent = value.memory;
+    stat.querySelector('.cpu').textContent = value.cpu;
+    stat.querySelector('.meter').style.setProperty('--w', `${value.level}%`);
+    stat.dataset.load = value.level >= 85 ? 'high' : value.level >= 60 ? 'mid' : 'low';
+    stat.title = `Memory ${value.memory}, CPU ${value.cpu}`;
+  };
+
+  const applyUsage = () => {
+    root.querySelectorAll('.container').forEach((row) => fill(row.querySelector('.stat'), usage.containers[row.dataset.id]));
+    root.querySelectorAll('.project').forEach((project) => fill(project.querySelector('.phead .stat'), usage.projects[project.dataset.name]));
+  };
+
   search.value = saved.filter || '';
 
   window.addEventListener('message', (event) => {
@@ -38,6 +64,7 @@
       const previous = new Map(states);
       root.innerHTML = event.data.html;
       apply();
+      applyUsage();
       index([...root.querySelectorAll('.row')]);
       states.clear();
       root.querySelectorAll('.container').forEach((row) => {
@@ -51,6 +78,9 @@
         setTimeout(() => root.classList.remove('enter'), 700);
       }
       stamp();
+    } else if (event.data.type === 'usage') {
+      usage = { containers: event.data.containers || {}, projects: event.data.projects || {} };
+      applyUsage();
     }
   });
 
@@ -59,6 +89,22 @@
     const global = target.closest('[data-global]');
     if (global) {
       vscode.postMessage({ type: 'global', action: global.dataset.global });
+      return;
+    }
+    const xtab = target.closest('.xtab');
+    if (xtab) {
+      const kind = xtab.dataset.extra;
+      const wasOpen = extras.has(kind);
+      extras.clear();
+      if (!wasOpen) extras.add(kind);
+      apply();
+      persist();
+      vscode.postMessage({ type: 'extras', extras: [...extras] });
+      return;
+    }
+    const copy = target.closest('[data-copy]');
+    if (copy) {
+      vscode.postMessage({ type: 'copy', value: copy.dataset.copy });
       return;
     }
     const chip = target.closest('[data-url]');
@@ -107,6 +153,20 @@
     }
   });
 
+  const clearSearch = () => {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    search.focus();
+  };
+  document.getElementById('clear').addEventListener('click', clearSearch);
+  document.getElementById('gear').addEventListener('click', () => vscode.postMessage({ type: 'global', action: 'customize' }));
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && search.value !== '') {
+      event.preventDefault();
+      clearSearch();
+    }
+  });
+
   search.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -116,5 +176,5 @@
   });
 
 
-  vscode.postMessage({ type: 'ready', filter: search.value });
+  vscode.postMessage({ type: 'ready', filter: search.value, extras: [...extras] });
 })();

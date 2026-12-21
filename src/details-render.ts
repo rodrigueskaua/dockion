@@ -1,5 +1,25 @@
 import { iconClass, iconFor } from './icons';
-import { escapeHtml, iconContent } from './render';
+import { escapeHtml, glyph, iconContent } from './render';
+
+const tool = {
+  info: glyph('<circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/>', 15),
+  logs: glyph('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>', 15),
+  search: glyph('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', 16),
+  close: glyph('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 14),
+  wrap: glyph('<path d="M3 6h18"/><path d="M3 12h14a3 3 0 0 1 0 6h-4"/><path d="m15 15-3 3 3 3"/><path d="M3 18h5"/>', 16),
+  time: glyph('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 16),
+  follow: glyph('<path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>', 16),
+  copy: glyph('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>', 18),
+  save: glyph('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>', 18),
+  clear: glyph('<path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>', 18),
+  terminal: glyph('<path d="m4 17 6-5-6-5"/><path d="M12 19h8"/>', 18),
+};
+
+const toggle = (key: string, label: string, icon: string): string =>
+  `<button class="toggle" data-toggle="${key}" aria-pressed="true" title="${label}" aria-label="${label}">${icon}</button>`;
+
+const logAction = (key: string, label: string, icon: string): string =>
+  `<button class="tool" data-logact="${key}" title="${label}" aria-label="${label}">${icon}</button>`;
 import { Details, portUrl, webPorts } from './parse';
 
 const row = (label: string, value: string): string => `<div class="kv"><span class="k">${escapeHtml(label)}</span><span class="v">${value}</span></div>`;
@@ -44,17 +64,14 @@ export interface RenderedDetails {
 
 export const renderShell = (): string =>
   `<div id="head"></div>` +
-  `<div class="tabs"><button data-tab="info" class="on">Info</button><button data-tab="logs">Logs</button></div>` +
+  `<div class="tabs" role="tablist"><button role="tab" data-tab="info" class="on">${tool.info}<span>Info</span></button><button role="tab" data-tab="logs">${tool.logs}<span>Logs</span></button></div>` +
   `<section id="tab-info"></section>` +
   `<section id="tab-logs" hidden>` +
   `<div class="logbar">` +
-  `<input id="logfilter" type="text" placeholder="Filter logs" spellcheck="false" aria-label="Filter logs">` +
-  `<button class="toggle" data-toggle="wrap" aria-pressed="true" title="Wrap long lines">Wrap</button>` +
-  `<button class="toggle" data-toggle="ts" aria-pressed="true" title="Show timestamps">Time</button>` +
-  `<button class="toggle" data-toggle="follow" aria-pressed="true" title="Follow new output">Follow</button>` +
-  `<span class="spacer"></span><span id="logcount" class="hint"></span>` +
-  `<button class="act" data-logact="copy">Copy</button><button class="act" data-logact="save">Save</button>` +
-  `<button class="act" data-logact="clear">Clear</button><button class="act" data-logact="terminal">Terminal</button>` +
+  `<div class="find"><span class="mag" aria-hidden="true">${tool.search}</span><input id="logfilter" type="text" placeholder="Filter logs" spellcheck="false" aria-label="Filter logs"><button class="clear" data-clearfilter title="Clear filter" aria-label="Clear filter">${tool.close}</button>` +
+  `<span class="opts">${toggle('wrap', 'Wrap long lines', tool.wrap)}${toggle('ts', 'Show timestamps', tool.time)}${toggle('follow', 'Follow new output', tool.follow)}</span></div>` +
+  `<span id="logcount" class="hint"></span>` +
+  `<span class="tools">${logAction('copy', 'Copy visible lines', tool.copy)}${logAction('save', 'Save visible lines to a file', tool.save)}${logAction('clear', 'Clear the view', tool.clear)}${logAction('terminal', 'Open a terminal in the container', tool.terminal)}</span>` +
   `</div>` +
   `<div id="logwrap"><div id="log" role="log" tabindex="0"></div><button id="jump" hidden>Jump to latest</button></div>` +
   `</section>`;
@@ -66,7 +83,7 @@ export const renderDetails = (details: Details, status: string, brandUrl: (brand
   const header =
     `<div class="dhead"${busy ? ' aria-busy="true"' : ''}><span class="ico ${iconClass(icon)}${busy ? ' pending' : ''}">${iconContent(icon, brandUrl)}<i class="dot ${running ? 'up' : 'down'}"></i></span>` +
     `<div class="dtitle"><div class="dname">${escapeHtml(details.name)}</div><div class="dsub">${busy ? 'Working' : escapeHtml(status)}</div></div>` +
-    `<div class="dacts">${[running ? btn('stop', 'Stop', 'primary', busy) : btn('start', 'Start', 'primary', busy), running ? btn('restart', 'Restart', '', busy) : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
+    `<div class="dacts">${[running ? btn('stop', 'Stop', '', busy) : btn('start', 'Start', 'primary', busy), running ? btn('restart', 'Restart', '', busy) : '', running ? btn('shell', 'Shell') : ''].join('')}</div></div>`;
   const links = web.map((port) => `<a class="link" data-url="${escapeHtml(portUrl(port))}">${escapeHtml(portUrl(port).replace(/^https?:\/\//, ''))}</a>`).join(' ');
   const ips = details.networks.filter((network) => network.ip);
   const overview =

@@ -271,6 +271,21 @@
           "default": true,
           "description": "Offer to start Docker when it is not running."
         },
+        "dockion.showUsage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CPU and memory use for running containers and for each project. While the view is open, dockion asks Docker for these numbers every few seconds."
+        },
+        "dockion.showVolumes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Volumes section in the sidebar. It is read-only and only asks Docker for the list when you open it."
+        },
+        "dockion.showImages": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Images section in the sidebar. It is read-only and only asks Docker for the list when you open it."
+        },
         "dockion.terminalLocation": {
           "type": "string",
           "enum": [

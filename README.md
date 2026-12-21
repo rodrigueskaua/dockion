@@ -19,11 +19,13 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 ## Features
 
 - Containers grouped by Compose project, with **Running** and **Stopped** sections and a search box
-- A logo for each image (more than 90, from MySQL and Redis to Jenkins and Ollama), a letter badge for images without one, and a green or red status dot
+- A logo for each image (more than 90, from MySQL and Redis to Jenkins and Ollama), a letter badge for images without one, and a green or grey status dot
 - Published ports as chips: click one to open it in the browser
+- Memory and CPU for each running container and the total for each project. In a wide view they show as aligned columns with a small CPU bar
+- Volumes and images, read-only: open the list, see which containers use each one, click a name to copy it. Turn either one off in the settings
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
-- Live logs in the details panel, with filter, wrap, timestamps and follow. They can also open in the integrated terminal, and so can a shell.
+- Live logs in the details panel, with filter, wrap, timestamps and follow. JSON log lines are colored, tinted by level, and open as formatted JSON when you click them. They can also open in the integrated terminal, and so can a shell.
 - Copy the URL or the container id, inspect, open the Compose file or the project folder, all from the more menu
 - Offers to start Docker when it is not running (OrbStack, Docker Desktop, Colima and systemd)
 - Updates from `docker events`, without polling
@@ -65,6 +67,9 @@ It is also on the [Marketplace](https://marketplace.visualstudio.com/items?itemN
 |---|---|---|
 | `dockion.dockerPath` | `docker` | Path to the docker executable |
 | `dockion.promptToStartDocker` | `true` | Offer to start Docker when it is not running |
+| `dockion.showUsage` | `true` | Show memory and CPU use for running containers and the total for each project. dockion asks Docker for it every few seconds while the view is open |
+| `dockion.showVolumes` | `true` | Show the Volumes list. It is read-only and only asks Docker when you open it |
+| `dockion.showImages` | `true` | Show the Images list. It is read-only and only asks Docker when you open it |
 | `dockion.terminalLocation` | `editor` | Open shells and terminal logs beside the details panel (`editor`) or in the bottom panel (`panel`) |
 
 ## Troubleshooting
@@ -93,8 +98,6 @@ npm run package
 ## Roadmap
 
 - A warning when a published port is already used by another project
-- Volumes and images views
-- CPU and memory per container
 
 ## Feedback
 
