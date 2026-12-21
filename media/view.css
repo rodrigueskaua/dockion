@@ -36,7 +36,7 @@ body { margin: 0; padding: 0 0 24px; font-family: var(--vscode-font-family); fon
 .row:active .dot { border-color: var(--row-active); }
 .row.selected .dot { border-color: var(--row-selected); }
 .dot.up { background: var(--vscode-testing-iconPassed, var(--vscode-charts-green, #22c55e)); }
-.dot.down { background: var(--vscode-testing-iconFailed, var(--vscode-charts-red, #ef4444)); }
+.dot.down { background: color-mix(in srgb, var(--vscode-foreground) 38%, var(--vscode-sideBar-background)); }
 .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; min-width: 0; flex: 1; row-gap: 1px; }
 .txt > .name, .txt > .line, .txt > .sub { grid-column: 1; }
 .txt > .line, .txt > .sub { grid-row: 2; }
