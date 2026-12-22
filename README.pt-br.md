@@ -11,7 +11,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![Licença](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square&label=licen%C3%A7a)](LICENSE)
 
-[English](README.md) · **Português (Brasil)**
+[English](README.md) · **Português (Brasil)** · [Site](https://rodrigueskaua.github.io/dockion/pt-br/)
 
 </div>
 

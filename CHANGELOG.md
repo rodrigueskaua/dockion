@@ -10,6 +10,7 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ### Changed
 
+- The extension homepage is now the project page, https://rodrigueskaua.github.io/dockion/
 - More search tags on the Marketplace and Open VSX: container, docker-compose, docker logs, sidebar, tools and multi-root ready
 
 ### Security
