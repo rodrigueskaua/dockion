@@ -33,7 +33,7 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 - Containers grouped by Compose project, with **Running** and **Stopped** sections and a search box
 - A logo for each image (more than 90, from MySQL and Redis to Jenkins and Ollama), a letter badge for images without one, and a green or grey status dot
 - Published ports as chips: click one to open it in the browser
-- Memory and CPU for each running container and the total for each project. In a wide view they show as aligned columns with a small CPU bar
+- Memory and CPU for each running container and the total for each project. CPU is the share of all your cores, so it never goes past 100%. In a wide view they show as aligned columns with a small CPU bar
 - Volumes and images, read-only: open the list, see which containers use each one, click a name to copy it. Turn either one off in the settings
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.

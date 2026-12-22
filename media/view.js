@@ -3,7 +3,7 @@
   const root = document.getElementById('root');
   const search = document.getElementById('search');
   const i18n = JSON.parse(document.body.dataset.i18n || '{}');
-  const usageTitle = (memory, cpu) => (i18n.usage || 'Memory {0}, CPU {1}').replace('{0}', memory).replace('{1}', cpu);
+  const usageTitle = (memory, cpu) => (i18n.usage || 'Memory {0}, CPU {1} of all cores').replace('{0}', memory).replace('{1}', cpu);
   const saved = vscode.getState() || {};
   const open = new Set(saved.open || []);
   const closed = new Set(saved.closed || []);

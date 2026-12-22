@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { iconClass, iconFor, projectSvg } from '../icons';
+import { iconClass, iconFor, litBoxes, projectSvg } from '../icons';
 import { brandAliases, brandIds, monogramHues } from '../brands';
 
 const id = (image: string, service?: string): string | undefined => {
@@ -69,8 +69,27 @@ test('every alias points to a shipped asset', () => {
   }
 });
 
-test('project icon is a single folder', () => {
-  const svg = projectSvg();
-  assert.match(svg, /f-closed/);
-  assert.doesNotMatch(svg, /f-open/);
+test('the project icon grows with the number of containers, up to three boxes', () => {
+  const count = (total: number): number => (projectSvg(total, 0).match(/class="layer /g) ?? []).length;
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 30].map(count), [1, 1, 2, 3, 3, 3, 3, 3, 3]);
+  assert.doesNotMatch(projectSvg(3, 0), /f-open|f-closed/);
+});
+
+test('boxes light up from the bottom as more containers run', () => {
+  const lit = (total: number, running: number): number => (projectSvg(total, running).match(/class="layer [^"]* on"/g) ?? []).length;
+  assert.equal(lit(3, 0), 0);
+  assert.equal(lit(3, 3), 3);
+  assert.equal(lit(4, 2), 2);
+  assert.equal(lit(10, 1), 1);
+  assert.equal(lit(10, 10), 3);
+  assert.match(projectSvg(3, 1), /class="layer i0 r0 cl on"/);
+  assert.doesNotMatch(projectSvg(3, 1), /class="layer i2 r1 cc on"/);
+});
+
+test('litBoxes follows the share of running containers', () => {
+  assert.equal(litBoxes(0, 4, 4), 0);
+  assert.equal(litBoxes(4, 4, 4), 4);
+  assert.equal(litBoxes(2, 4, 4), 2);
+  assert.equal(litBoxes(1, 20, 3), 1);
+  assert.equal(litBoxes(1, 0, 3), 0);
 });
