@@ -59,5 +59,15 @@ export const cpuLevel = (cpu: number): number => Math.round(Math.min(100, 10 * M
 
 export const formatUsage = (usage: Usage): UsageText => ({ memory: formatBytes(usage.memory), cpu: formatCpu(usage.cpu), level: cpuLevel(usage.cpu) });
 
-export const sumUsage = (items: Usage[]): Usage | undefined =>
-  items.length === 0 ? undefined : items.reduce((total, item) => ({ cpu: total.cpu + item.cpu, memory: total.memory + item.memory }), { cpu: 0, memory: 0 });
+export const scaleCpu = (usage: Map<string, Usage>, cpus: number): Map<string, Usage> => {
+  const count = Number.isFinite(cpus) && cpus >= 1 ? Math.floor(cpus) : 1;
+  const result = new Map<string, Usage>();
+  for (const [id, value] of usage) result.set(id, { cpu: Math.min(100, value.cpu / count), memory: value.memory });
+  return result;
+};
+
+export const sumUsage = (items: Usage[]): Usage | undefined => {
+  if (items.length === 0) return undefined;
+  const total = items.reduce((sum, item) => ({ cpu: sum.cpu + item.cpu, memory: sum.memory + item.memory }), { cpu: 0, memory: 0 });
+  return { cpu: Math.min(100, total.cpu), memory: total.memory };
+};
