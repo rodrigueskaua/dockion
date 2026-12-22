@@ -3,9 +3,11 @@ import { existsSync } from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { DockerEvent, parseEvent } from './events';
 import { ImageInfo, parseImage, parseVolume, VolumeInfo } from './extras';
 import { classifyFailure, ContainerInfo, DockerFailure, parseContainer } from './parse';
-import { parseStats, Usage } from './stats';
+import { mergeLogs } from './problems';
+import { parseStats, scaleCpu, Usage } from './stats';
 
 export class DockerError extends Error {
   constructor(
@@ -57,8 +59,33 @@ export const listVolumes = async (): Promise<VolumeInfo[]> => rows(await run(['v
 
 export const listImages = async (): Promise<ImageInfo[]> => rows(await run(['image', 'ls', '--format', '{{json .}}'], undefined, 15000)).map(parseImage);
 
-export const listStats = async (): Promise<Map<string, Usage>> =>
-  parseStats(await run(['stats', '--no-stream', '--no-trunc', '--format', '{{json .}}'], undefined, 15000));
+let cpuCache: { path: string; at: number; count: number } | undefined;
+
+const cpuCount = async (): Promise<number> => {
+  const now = Date.now();
+  if (cpuCache && cpuCache.path === dockerPath() && now - cpuCache.at < 60000) return cpuCache.count;
+  let count = 1;
+  try {
+    const value = Number((await run(['info', '--format', '{{.NCPU}}'], undefined, 15000)).trim());
+    if (Number.isFinite(value) && value >= 1) count = Math.floor(value);
+  } catch {
+    count = cpuCache?.count ?? 1;
+  }
+  cpuCache = { path: dockerPath(), at: now, count };
+  return count;
+};
+
+export const listStats = async (): Promise<Map<string, Usage>> => {
+  const [output, cpus] = await Promise.all([run(['stats', '--no-stream', '--no-trunc', '--format', '{{json .}}'], undefined, 15000), cpuCount()]);
+  return scaleCpu(parseStats(output), cpus);
+};
+
+export const recentLogs = (id: string, count = 5): Promise<string[]> =>
+  new Promise((resolve) => {
+    execFile(dockerPath(), ['logs', '--tail', String(count), '--timestamps', id], { env: dockerEnv(), maxBuffer: 4 * 1024 * 1024, timeout: 10000 }, (_error, stdout, stderr) => {
+      resolve(mergeLogs(stdout ?? '', stderr ?? '', count));
+    });
+  });
 
 export const isDockerUp = async (): Promise<boolean> => {
   try {
@@ -69,9 +96,20 @@ export const isDockerUp = async (): Promise<boolean> => {
   }
 };
 
-export const watchEvents = (onEvent: () => void, onClose: () => void): ChildProcess => {
-  const child = spawn(dockerPath(), ['events', '--format', '{{json .}}', '--filter', 'type=container', '--filter', 'type=volume', '--filter', 'type=image'], { env: dockerEnv() });
-  child.stdout.on('data', onEvent);
+export const watchEvents = (onEvent: (event: DockerEvent) => void, onClose: () => void, since?: number): ChildProcess => {
+  const args = ['events', '--format', '{{json .}}', '--filter', 'type=container', '--filter', 'type=volume', '--filter', 'type=image'];
+  if (since !== undefined) args.push('--since', String(since));
+  const child = spawn(dockerPath(), args, { env: dockerEnv() });
+  let pending = '';
+  child.stdout.on('data', (chunk: Buffer) => {
+    pending += chunk.toString('utf8');
+    const lines = pending.split('\n');
+    pending = lines.pop() ?? '';
+    for (const line of lines) {
+      const event = parseEvent(line);
+      if (event) onEvent(event);
+    }
+  });
   child.on('error', onClose);
   child.on('close', onClose);
   return child;

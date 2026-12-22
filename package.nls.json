@@ -23,6 +23,8 @@
   "command.openDetails.title": "Show Details",
   "config.dockerPath.description": "Path to the docker executable.",
   "config.promptToStartDocker.description": "Offer to start Docker when it is not running.",
+  "config.warnPortConflicts.description": "Before starting a project, warn if a port it publishes is already used by a running container of another project.",
+  "config.notifyOnProblems.description": "Show a notification when a container exits with an error, runs out of memory or becomes unhealthy. It includes the exit code and the last log lines. Stopping a container yourself never notifies.",
   "config.showUsage.description": "Show CPU and memory use for running containers and for each project. While the view is open, dockion asks Docker for these numbers every few seconds.",
   "config.showVolumes.description": "Show the Volumes section in the sidebar. It is read-only and only asks Docker for the list when you open it.",
   "config.showImages.description": "Show the Images section in the sidebar. It is read-only and only asks Docker for the list when you open it.",

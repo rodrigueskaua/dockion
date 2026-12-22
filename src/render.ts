@@ -18,7 +18,7 @@ const glyphs = {
   more: glyph('<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>'),
   chevron: glyph('<path d="m9 6 6 6-6 6"/>'),
   image: glyph('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>', 16),
-  volume: glyph('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', 18),
+  volume: glyph('<ellipse cx="12" cy="5.5" rx="8" ry="2.75"/><path d="M4 5.5v13c0 1.52 3.58 2.75 8 2.75s8-1.23 8-2.75v-13"/><path d="M4 12c0 1.52 3.58 2.75 8 2.75s8-1.23 8-2.75"/>'),
 };
 
 const button = (action: string, label: string, icon: string, secondary = false): string =>
@@ -66,7 +66,7 @@ const projectBlock = (project: ProjectNode, brandUrl: BrandUrl, busy: ReadonlySe
     `<div class="project${up ? '' : ' idle'}" data-name="${escapeHtml(project.name)}" data-default="${up ? 'open' : 'closed'}">` +
     `<div class="row phead${pending ? ' pending' : ''}"${pending ? ' aria-busy="true"' : ''} tabindex="0" data-kind="project" data-id="${escapeHtml(project.name)}">` +
     `<span class="chev">${glyphs.chevron}</span>` +
-    `<span class="pico">${projectSvg()}</span>` +
+    `<span class="pico">${projectSvg(project.containers.length, project.running)}</span>` +
     `<span class="txt"><span class="name strong">${escapeHtml(project.name)}</span><span class="sub">${escapeHtml(t('{0}/{1} running', project.running, project.containers.length))}</span><span class="stat total"><span class="mem"></span><span class="cpu"></span><span class="meter"><i></i></span></span></span>` +
     `<span class="acts">${buttons}</span>` +
     `</div>` +
@@ -117,11 +117,11 @@ const extrasHtml = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
   if (!volumes && !images) return '';
   return (
     `<div class="xwrap"><div class="xtabs">` +
-    (volumes ? tab('volumes', t('Volumes'), glyphs.volume, snapshot.extras.has('volumes'), snapshot.volumes.length) : '') +
-    (images ? tab('images', t('Images'), glyphs.image, snapshot.extras.has('images'), snapshot.images.length) : '') +
+    (volumes ? tab('volumes', t('Volumes'), glyphs.volume, true, snapshot.volumes.length) : '') +
+    (images ? tab('images', t('Images'), glyphs.image, true, snapshot.images.length) : '') +
     `</div>` +
-    (volumes ? panel('volumes', snapshot.extras.has('volumes'), snapshot.volumes.map(volumeRow)) : '') +
-    (images ? panel('images', snapshot.extras.has('images'), snapshot.images.map((image) => imageRow(image, brandUrl))) : '') +
+    (volumes ? panel('volumes', true, snapshot.volumes.map(volumeRow)) : '') +
+    (images ? panel('images', true, snapshot.images.map((image) => imageRow(image, brandUrl))) : '') +
     `</div>`
   );
 };
@@ -131,7 +131,7 @@ const message = (title: string, text: string, buttons: Array<[string, string]> =
   `${buttons.map(([action, label]) => `<button class="primary" data-global="${action}">${escapeHtml(label)}</button>`).join('')}</div>`;
 
 export const viewStrings = (): Record<string, string> => ({
-  usage: t('Memory {0}, CPU {1}'),
+  usage: t('Memory {0}, CPU {1} of all cores'),
 });
 
 export const renderBody = (snapshot: Snapshot, brandUrl: BrandUrl): string => {

@@ -33,7 +33,7 @@ A extensão [Container Tools](https://marketplace.visualstudio.com/items?itemNam
 - Containers agrupados por projeto Compose, com seções **Em execução** e **Parado** e uma caixa de busca
 - Um logo para cada imagem (mais de 90, do MySQL e Redis ao Jenkins e Ollama), uma letra para as imagens sem logo e um ponto de status verde ou cinza
 - Portas publicadas como chips: clique em uma para abrir no navegador
-- Memória e CPU de cada container em execução e o total de cada projeto. Em uma visão larga aparecem em colunas alinhadas, com uma barrinha de CPU
+- Memória e CPU de cada container em execução e o total de cada projeto. A CPU é a parte de todos os seus núcleos, então nunca passa de 100%. Em uma visão larga aparecem em colunas alinhadas, com uma barrinha de CPU
 - Volumes e imagens, só para consulta: abra a lista, veja quais containers usam cada um e clique no nome para copiar. Dá para desligar qualquer um nas configurações
 - Iniciar, parar e reiniciar um container, ou rodar Compose up, stop e restart em um projeto inteiro
 - Um painel de detalhes para cada container. **Info** mostra a imagem, o endereço, a saúde, as portas, os mounts, as variáveis de ambiente (os valores ficam ocultos até você clicar) e os labels do Compose.

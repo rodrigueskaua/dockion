@@ -4,12 +4,26 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- Notification when a container exits with an error, runs out of memory or becomes unhealthy. It shows the exit code and the last log lines, and stopping a container yourself never notifies. Turn it off with `dockion.notifyOnProblems`
+- Warning before starting a project when a port it publishes is already used by a running container of another project. Turn it off with `dockion.warnPortConflicts`
+
 ### Fixed
 
+- Starting a project now passes the same compose files and project directory it was created with, so projects started with several `-f` files come up with the right configuration
+- A compose label with commas, such as several config files, was cut at the first comma
+- The list no longer reloads on every healthcheck run. Only events that change the list trigger a reload, and a reload also runs every minute as a safety net
+- When the events stream drops, dockion now resumes from the last event it saw instead of missing what happened in between
+
+- CPU could show more than 100% for a project. It was counted per core, so three busy containers read 300%. It is now the share of all your cores and stops at 100%
 - The Portuguese store name had lost the word dockion and showed as " - Containers Docker e Compose"
 
 ### Changed
 
+- The project icon is now a pile of isometric boxes instead of a folder. It grows with the project, from one box to three, and the boxes light up in your theme's link color according to how many of the project's containers are running. They move apart a little when the project is open. While a project starts or stops, the boxes light up one after the other instead of showing a spinner
+- The Volumes and Images counts show up from the start, without opening each tab first
+- Volumes and Images are now one segmented control with a quieter list, and the volume rows lost the grey circle behind the icon
 - The extension homepage is now the project page, https://rodrigueskaua.github.io/dockion/
 - More search tags on the Marketplace and Open VSX: container, docker-compose, docker logs, sidebar, tools and multi-root ready
 

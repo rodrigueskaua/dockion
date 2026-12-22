@@ -49,6 +49,10 @@ export class Model {
     for (const listener of this.usageListeners) listener();
   }
 
+  all(): ContainerInfo[] {
+    return [...this.containers];
+  }
+
   runningCount(): number {
     return this.containers.filter((container) => container.state === 'running').length;
   }
@@ -110,8 +114,12 @@ export class Model {
       this.failure = error instanceof DockerError ? error.kind : 'other';
       this.failureMessage = (error as Error).message;
     }
-    this.volumes = this.extras.has('volumes') && this.shown.has('volumes') && !this.failure ? await listVolumes().catch(() => []) : [];
-    this.images = this.extras.has('images') && this.shown.has('images') && !this.failure ? await listImages().catch(() => []) : [];
+    const [volumes, images] = await Promise.all([
+      this.shown.has('volumes') && !this.failure ? listVolumes().catch(() => []) : [],
+      this.shown.has('images') && !this.failure ? listImages().catch(() => []) : [],
+    ]);
+    this.volumes = volumes;
+    this.images = images;
     this.notify();
   }
 

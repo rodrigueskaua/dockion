@@ -23,6 +23,8 @@
   "command.openDetails.title": "Mostrar detalhes",
   "config.dockerPath.description": "Caminho do executável do docker.",
   "config.promptToStartDocker.description": "Oferece iniciar o Docker quando ele não está em execução.",
+  "config.warnPortConflicts.description": "Antes de subir um projeto, avisa se uma porta que ele publica já está em uso por um container em execução de outro projeto.",
+  "config.notifyOnProblems.description": "Mostra uma notificação quando um container sai com erro, fica sem memória ou fica unhealthy, com o código de saída e as últimas linhas do log. Parar um container por conta própria nunca notifica.",
   "config.showUsage.description": "Mostra o uso de CPU e memória dos containers em execução e de cada projeto. Com a view aberta, o dockion pede esses números ao Docker a cada poucos segundos.",
   "config.showVolumes.description": "Mostra a seção Volumes na barra lateral. É somente leitura e só pede a lista ao Docker quando você a abre.",
   "config.showImages.description": "Mostra a seção Imagens na barra lateral. É somente leitura e só pede a lista ao Docker quando você a abre.",

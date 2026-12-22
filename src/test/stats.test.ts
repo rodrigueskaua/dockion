@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
-import { cpuLevel, formatBytes, formatCpu, formatUsage, parseBytes, parseStats, sumUsage } from '../stats';
+import { cpuLevel, formatBytes, formatCpu, formatUsage, parseBytes, parseStats, scaleCpu, sumUsage } from '../stats';
 
 test('reads sizes with binary and decimal units', () => {
   assert.equal(parseBytes('12.5MiB'), 12.5 * 1024 * 1024);
@@ -45,4 +45,27 @@ test('maps cpu to a bar level that stays readable at low values', () => {
   assert.equal(cpuLevel(4), 20);
   assert.equal(cpuLevel(100), 100);
   assert.equal(cpuLevel(450), 100);
+});
+
+test('scaleCpu shows the share of all cores, so busy containers never pass 100%', () => {
+  const usage = new Map([['a', { cpu: 100.5, memory: 10 }], ['b', { cpu: 250, memory: 20 }], ['c', { cpu: 1000, memory: 30 }]]);
+  const scaled = scaleCpu(usage, 10);
+  assert.equal(scaled.get('a')?.cpu, 10.05);
+  assert.equal(scaled.get('b')?.cpu, 25);
+  assert.equal(scaled.get('c')?.cpu, 100);
+  assert.equal(scaled.get('a')?.memory, 10);
+});
+
+test('scaleCpu falls back to one core when the count is unknown', () => {
+  const usage = new Map([['a', { cpu: 80, memory: 1 }], ['b', { cpu: 300, memory: 1 }]]);
+  for (const cpus of [0, Number.NaN, -2]) {
+    const scaled = scaleCpu(usage, cpus);
+    assert.equal(scaled.get('a')?.cpu, 80);
+    assert.equal(scaled.get('b')?.cpu, 100);
+  }
+});
+
+test('the total of a project never passes 100%', () => {
+  assert.equal(sumUsage([{ cpu: 60, memory: 1 }, { cpu: 60, memory: 2 }])?.cpu, 100);
+  assert.equal(sumUsage([{ cpu: 60, memory: 1 }, { cpu: 60, memory: 2 }])?.memory, 3);
 });
