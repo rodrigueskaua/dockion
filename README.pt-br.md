@@ -8,6 +8,7 @@
 
 [![VS Marketplace](https://vsmarketplacebadges.dev/version-short/rodrigueskaua.dockion.svg?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion)
 [![Open VSX](https://img.shields.io/open-vsx/v/rodrigueskaua/dockion?style=flat-square&label=open%20vsx)](https://open-vsx.org/extension/rodrigueskaua/dockion)
+[![Downloads](https://img.shields.io/open-vsx/dt/rodrigueskaua/dockion?style=flat-square&label=downloads)](https://open-vsx.org/extension/rodrigueskaua/dockion)
 [![CI](https://img.shields.io/github/actions/workflow/status/rodrigueskaua/dockion/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/rodrigueskaua/dockion/actions/workflows/ci.yml)
 [![Licença](https://img.shields.io/github/license/rodrigueskaua/dockion?style=flat-square&label=licen%C3%A7a)](LICENSE)
 
