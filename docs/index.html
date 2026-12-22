@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dockion: Docker containers in the VS Code sidebar</title>
+<meta name="description" content="A small VS Code extension that shows your Docker containers grouped by Compose project, with ports, logs, CPU and memory. Works with Docker Desktop, OrbStack and Colima.">
+<meta name="theme-color" content="#0b7bdb">
+<link rel="canonical" href="https://rodrigueskaua.github.io/dockion/">
+<link rel="alternate" hreflang="en" href="https://rodrigueskaua.github.io/dockion/">
+<link rel="alternate" hreflang="pt-BR" href="https://rodrigueskaua.github.io/dockion/pt-br/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dockion: Docker containers in the VS Code sidebar">
+<meta property="og:description" content="A small VS Code extension that shows your Docker containers grouped by Compose project, with ports, logs, CPU and memory. Works with Docker Desktop, OrbStack and Colima.">
+<meta property="og:url" content="https://rodrigueskaua.github.io/dockion/">
+<meta property="og:image" content="https://rodrigueskaua.github.io/dockion/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">dockion</a>
+<nav aria-label="Main"><a href="#features">What you get</a><a href="#install">Install</a><a href="#help">Help</a><a class="lang" href="pt-br/" hreflang="pt-BR">PT</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="hero">
+<div>
+<p class="kicker">Free · open source · MIT</p>
+<h1>Docker containers, in your <em>sidebar</em>.</h1>
+<p class="lead">dockion shows your Compose projects and containers in the VS Code sidebar, with ports, logs, CPU and memory. Made for the small things you kept opening Docker Desktop for.</p>
+<div class="actions"><a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion">Install on VS Code</a><a class="btn" href="https://open-vsx.org/extension/rodrigueskaua/dockion">Open VSX</a></div>
+<div class="cmd"><code>code --install-extension rodrigueskaua.dockion</code><button type="button" data-copy="code --install-extension rodrigueskaua.dockion" data-done="Copied" data-fail="Press Ctrl+C">Copy</button></div>
+<p class="note">Docker Desktop · OrbStack · Colima · any docker CLI</p>
+</div>
+<div class="frame"><video data-demo autoplay loop muted playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1000" height="516" aria-label="A project, its containers and the logs of one of them"><source src="assets/demo.mp4" type="video/mp4"></video></div>
+</div>
+</div>
+<section id="features"><div class="wrap"><div class="cols"><div><p class="label">What you get</p><h2>The small things, <em>in one place</em>.</h2></div><ul class="list"><li><b>Projects first</b><span>Containers grouped by Compose project. Start, stop or restart one container or the whole project.</span></li><li><b>Ports</b><span>Published ports are chips. Click one to open it in the browser.</span></li><li><b>Logs</b><span>Live, with filter, wrap and timestamps. JSON lines are colored and open formatted.</span></li><li><b>CPU and memory</b><span>For each container and the total for each project.</span></li><li><b>Volumes and images</b><span>Read-only lists. Nothing in dockion deletes anything.</span></li><li><b>Nothing extra</b><span>No telemetry and no account. It only runs your local docker CLI.</span></li></ul></div></div></section>
+<section><div class="wrap"><div class="cols"><div><p class="label">Why</p><h2>Small on <em>purpose</em>.</h2></div><div class="prose"><p>I made dockion for the small things I kept opening Docker Desktop for: checking what is running, opening a port, reading a log, starting or stopping a project.</p><p>Microsoft's <a href="https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers">Container Tools</a> can do these too, and a lot more (Dockerfiles, registries, debugging). dockion is the simpler list, closer to OrbStack, and the two work side by side.</p></div></div></div></section>
+<section id="install"><div class="wrap"><div class="cols"><div><p class="label">Install</p><h2>Pick your <em>editor</em>.</h2></div><div><ul class="list"><li><b>VS Code Marketplace</b><span>Search for dockion in the Extensions view, or run the command above. <a href="https://marketplace.visualstudio.com/items?itemName=rodrigueskaua.dockion">→</a></span></li><li><b>Open VSX</b><span>From the Open VSX registry. <a href="https://open-vsx.org/extension/rodrigueskaua/dockion">→</a></span></li><li><b>Releases</b><span>A specific build, from the releases. <a href="https://github.com/rodrigueskaua/dockion/releases">→</a></span></li></ul><p class="req">Needs VS Code 1.90 or later and a working <code>docker</code> CLI. If VS Code cannot find it, set <code>dockion.dockerPath</code>.</p></div></div></div></section>
+<section id="help"><div class="wrap"><div class="cols"><div><p class="label">Help</p><h2>Questions.</h2></div><div class="faq"><details><summary>Does it replace Container Tools?</summary><p>No. dockion is small on purpose. Container Tools also handles Dockerfiles, registries and debugging, and the two work side by side.</p></details><details><summary>Can it delete containers, volumes or images?</summary><p>No. It never removes a container and never runs compose down. The volume and image lists are read-only.</p></details><details><summary>Does it collect any data?</summary><p>No. There is no telemetry and no account. dockion runs your local docker CLI and opens a link only when you click one.</p></details><details><summary>Docker is not running, or docker is not found</summary><p>Start Docker, or accept the prompt dockion shows. If VS Code was opened from the Dock or the Start menu it may not have your shell PATH: set <code>dockion.dockerPath</code> to the result of <code>which docker</code>.</p></details><details><summary>A container is missing</summary><p>Containers without Compose labels appear under their own group. Use the search box to filter by name, image, project or service.</p></details></div></div></div></section>
+</main>
+<footer><div class="wrap"><p>Free and open source under the MIT license. Brand names and logos belong to their owners.</p><ul><li><a href="https://github.com/rodrigueskaua/dockion">GitHub</a></li><li><a href="https://github.com/rodrigueskaua/dockion/releases">Releases</a></li><li><a href="https://github.com/rodrigueskaua/dockion/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/rodrigueskaua/dockion/issues/new/choose">Report a problem</a></li><li><a href="https://github.com/rodrigueskaua/dockion/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></li></ul></div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
