@@ -4,6 +4,8 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
 ### Added
 
 - Notification when a container exits with an error, runs out of memory or becomes unhealthy. It shows the exit code and the last log lines, and stopping a container yourself never notifies. Turn it off with `dockion.notifyOnProblems`
