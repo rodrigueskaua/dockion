@@ -11,3 +11,4 @@ SECURITY.md
 CONTRIBUTING.md
 *.local.md
 *.vsix
+docs/**
