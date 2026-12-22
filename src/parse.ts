@@ -26,9 +26,15 @@ const NON_WEB_PORTS = new Set([
 
 export const parseLabels = (raw: string): Record<string, string> => {
   const labels: Record<string, string> = {};
+  let key: string | undefined;
   for (const part of raw.split(',')) {
     const index = part.indexOf('=');
-    if (index > 0) labels[part.slice(0, index)] = part.slice(index + 1);
+    if (index > 0) {
+      key = part.slice(0, index);
+      labels[key] = part.slice(index + 1);
+    } else if (key !== undefined) {
+      labels[key] += `,${part}`;
+    }
   }
   return labels;
 };

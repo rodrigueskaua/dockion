@@ -1,6 +1,10 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
+import { existsSync } from 'fs';
 import { ChildProcess } from 'child_process';
+import { changesList } from './events';
+import { createNotifier } from './notifier';
+import { findConflicts, wantedPorts } from './ports';
 import { detectEngines, DockerError, dockerPath, Engine, isDockerUp, listStats, run, watchEvents, waitForDocker } from './docker';
 import { portUrl, webPorts } from './parse';
 import { ContainerNode, Model, ProjectNode } from './model';
@@ -45,15 +49,20 @@ export function activate(context: vscode.ExtensionContext): void {
     refreshTimer = setTimeout(reloadNow, 250);
   };
 
+  let lastEventAt = 0;
+  const notifyProblem = createNotifier((id) => details.show(id, 'logs'));
+
   const startEvents = () => {
     clearTimeout(retryTimer);
     retryTimer = undefined;
     events?.removeAllListeners();
     events?.kill();
     events = watchEvents(
-      () => {
+      (event) => {
         retryDelay = 3000;
-        reload();
+        lastEventAt = Math.max(lastEventAt, event.time);
+        void notifyProblem(event);
+        if (changesList(event)) reload();
       },
       () => {
         reload();
@@ -61,6 +70,7 @@ export function activate(context: vscode.ExtensionContext): void {
         retryTimer = setTimeout(startEvents, retryDelay);
         retryDelay = Math.min(retryDelay * 2, 30000);
       },
+      lastEventAt > 0 ? Math.floor(lastEventAt / 1000) : undefined,
     );
   };
 
@@ -165,6 +175,29 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const projectArgs = (node: ProjectNode, ...rest: string[]) => ['compose', '-p', node.name, ...rest];
 
+  const upArgs = (node: ProjectNode, ...rest: string[]) => {
+    const args = ['compose', '-p', node.name];
+    if (node.workingDir) args.push('--project-directory', node.workingDir);
+    for (const file of node.configFiles.filter((item) => existsSync(item))) args.push('-f', file);
+    return [...args, ...rest];
+  };
+
+  const confirmPorts = async (node: ProjectNode): Promise<boolean> => {
+    if (!settings().get<boolean>('warnPortConflicts', true) || !node.workingDir) return true;
+    let wanted;
+    try {
+      wanted = wantedPorts(JSON.parse(await run(upArgs(node, 'config', '--format', 'json'), node.workingDir, 15000)));
+    } catch {
+      return true;
+    }
+    const conflicts = findConflicts(wanted, model.all(), node.name);
+    if (conflicts.length === 0) return true;
+    const start = vscode.l10n.t('Start anyway');
+    const detail = conflicts.map((item) => vscode.l10n.t('Port {0} ({1}) is in use by {2}', item.port, item.service, item.holder)).join('\n');
+    const choice = await vscode.window.showWarningMessage(vscode.l10n.t('{0} needs ports that are already in use', node.name), { modal: true, detail }, start);
+    return choice === start;
+  };
+
   const openUrl = (url: string) => {
     if (isWebUrl(url)) vscode.env.openExternal(vscode.Uri.parse(url));
   };
@@ -222,7 +255,7 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   register('dockion.projectUp', (node: ProjectNode) =>
     node.workingDir
-      ? act(vscode.l10n.t('Starting {0}', node.name), projectArgs(node, 'up', '-d'), { cwd: node.workingDir, busy: projectKeys(node) })
+      ? confirmPorts(node).then((go) => (go ? act(vscode.l10n.t('Starting {0}', node.name), upArgs(node, 'up', '-d'), { cwd: node.workingDir, busy: projectKeys(node) }) : undefined))
       : act(vscode.l10n.t('Starting {0}', node.name), ['start', ...ids(node)], { busy: projectKeys(node) }),
   );
   register('dockion.projectStop', (node: ProjectNode) => act(vscode.l10n.t('Stopping {0}', node.name), projectArgs(node, 'stop'), { busy: projectKeys(node) }));
@@ -375,8 +408,10 @@ export function activate(context: vscode.ExtensionContext): void {
       clearTimeout(usageTimer);
     },
   });
+  const safetyTimer = setInterval(reload, 60000);
   reloadNow();
   startEvents();
+  context.subscriptions.push({ dispose: () => clearInterval(safetyTimer) });
 }
 
 export function deactivate(): void {}

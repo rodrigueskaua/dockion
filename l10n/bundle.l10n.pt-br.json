@@ -97,7 +97,7 @@
   "Nothing here": "Nada por aqui",
   "Volumes": "Volumes",
   "Images": "Imagens",
-  "Memory {0}, CPU {1}": "Memória {0}, CPU {1}",
+  "Memory {0}, CPU {1} of all cores": "Memória {0}, CPU {1} de todos os núcleos",
   "Docker is not running": "O Docker não está em execução",
   "Start it to see and manage your containers.": "Inicie-o para ver e gerenciar seus containers.",
   "Docker was not found": "O Docker não foi encontrado",
@@ -112,5 +112,12 @@
   "Nothing matches \"{0}\".": "Nada corresponde a \"{0}\".",
   "Search containers": "Buscar containers",
   "Clear search": "Limpar busca",
-  "Choose what to show": "Escolher o que mostrar"
+  "Choose what to show": "Escolher o que mostrar",
+  "{0} ran out of memory and was stopped (code {1})": "{0} ficou sem memória e foi encerrado (código {1})",
+  "{0} is unhealthy": "{0} está unhealthy",
+  "{0} exited with code {1}": "{0} saiu com o código {1}",
+  "Turn off": "Desativar",
+  "Start anyway": "Subir mesmo assim",
+  "Port {0} ({1}) is in use by {2}": "A porta {0} ({1}) está em uso por {2}",
+  "{0} needs ports that are already in use": "{0} precisa de portas que já estão em uso"
 }

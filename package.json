@@ -289,6 +289,16 @@
           "default": true,
           "description": "%config.showUsage.description%"
         },
+        "dockion.warnPortConflicts": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.warnPortConflicts.description%"
+        },
+        "dockion.notifyOnProblems": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.notifyOnProblems.description%"
+        },
         "dockion.showVolumes": {
           "type": "boolean",
           "default": true,
