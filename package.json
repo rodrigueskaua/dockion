@@ -2,7 +2,7 @@
   "name": "dockion",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "rodrigueskaua",
   "icon": "media/icon.png",
   "license": "MIT",
@@ -185,10 +185,33 @@
         "title": "%command.openDetails.title%",
         "category": "dockion",
         "icon": "$(info)"
+      },
+      {
+        "command": "dockion.projectLogs",
+        "title": "%command.projectLogs.title%",
+        "category": "dockion",
+        "icon": "$(output)"
+      },
+      {
+        "command": "dockion.attach",
+        "title": "%command.attach.title%",
+        "category": "dockion",
+        "icon": "$(remote)"
+      },
+      {
+        "command": "dockion.stopAll",
+        "title": "%command.stopAll.title%",
+        "category": "dockion",
+        "icon": "$(stop-circle)"
       }
     ],
     "menus": {
       "view/title": [
+        {
+          "command": "dockion.stopAll",
+          "when": "view == dockion.containers && dockion.hasRunning",
+          "group": "navigation@0"
+        },
         {
           "command": "dockion.refresh",
           "when": "view == dockion.containers",
@@ -266,6 +289,14 @@
         },
         {
           "command": "dockion.logsTerminal",
+          "when": "false"
+        },
+        {
+          "command": "dockion.projectLogs",
+          "when": "false"
+        },
+        {
+          "command": "dockion.attach",
           "when": "false"
         }
       ]

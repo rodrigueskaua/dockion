@@ -130,11 +130,18 @@ const message = (title: string, text: string, buttons: Array<[string, string]> =
   `<div class="empty"><div class="etitle">${escapeHtml(title)}</div><div class="etext">${escapeHtml(text)}</div>` +
   `${buttons.map(([action, label]) => `<button class="primary" data-global="${action}">${escapeHtml(label)}</button>`).join('')}</div>`;
 
+// Placeholder rows in the shape of the list. They do not use .row, so they are not clickable.
+const skeleton = (): string =>
+  `<div class="skel" role="status" aria-label="${escapeHtml(t('Loading containers'))}">` +
+  '<div class="skrow"><i class="skico"></i><span class="sktxt"><i></i><i></i></span></div>'.repeat(4) +
+  `</div>`;
+
 export const viewStrings = (): Record<string, string> => ({
   usage: t('Memory {0}, CPU {1} of all cores'),
 });
 
 export const renderBody = (snapshot: Snapshot, brandUrl: BrandUrl): string => {
+  if (snapshot.loading) return skeleton();
   if (snapshot.failure === 'down') {
     return message(t('Docker is not running'), t('Start it to see and manage your containers.'), [['startDocker', t('Start Docker')]]);
   }

@@ -55,6 +55,12 @@ test('parses a container row', () => {
   assert.deepEqual(info.configFiles, ['/srv/backend/compose.yaml']);
 });
 
+test('reads the env files a project was created with', () => {
+  const info = parseContainer({ ID: 'abc', Labels: 'com.docker.compose.project.environment_file=/srv/a.env,/srv/b.env,com.docker.compose.service=api' });
+  assert.deepEqual(info.envFiles, ['/srv/a.env', '/srv/b.env']);
+  assert.equal(info.service, 'api');
+});
+
 test('classifies docker failures', () => {
   assert.equal(classifyFailure('Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?'), 'down');
   assert.equal(classifyFailure('failed to connect to the docker API at unix:///Users/x/.orbstack/run/docker.sock: no such file or directory'), 'down');

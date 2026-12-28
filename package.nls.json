@@ -30,5 +30,8 @@
   "config.showImages.description": "Show the Images section in the sidebar. It is read-only and only asks Docker for the list when you open it.",
   "config.terminalLocation.description": "Where to open container shells and terminal logs.",
   "config.terminalLocation.enum0": "Open shells and terminal logs as an editor tab beside the details panel.",
-  "config.terminalLocation.enum1": "Open them in the terminal panel at the bottom."
+  "config.terminalLocation.enum1": "Open them in the terminal panel at the bottom.",
+  "command.projectLogs.title": "Show Project Logs",
+  "command.attach.title": "Attach Visual Studio Code",
+  "command.stopAll.title": "Stop All Containers"
 }

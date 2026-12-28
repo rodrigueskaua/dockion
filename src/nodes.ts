@@ -17,6 +17,10 @@ export class ProjectNode {
     return this.containers.find((container) => container.configFiles.length > 0)?.configFiles ?? [];
   }
 
+  get envFiles(): string[] {
+    return this.containers.find((container) => container.envFiles.length > 0)?.envFiles ?? [];
+  }
+
   get isCompose(): boolean {
     return this.name !== STANDALONE;
   }
@@ -31,6 +35,8 @@ export class ContainerNode {
 }
 
 export interface Snapshot {
+  /** True until Docker answers for the first time. An empty list means nothing before that. */
+  loading: boolean;
   failure: DockerFailure | undefined;
   failureMessage: string | undefined;
   total: number;

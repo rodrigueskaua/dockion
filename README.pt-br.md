@@ -36,6 +36,9 @@ A extensão [Container Tools](https://marketplace.visualstudio.com/items?itemNam
 - Memória e CPU de cada container em execução e o total de cada projeto. A CPU é a parte de todos os seus núcleos, então nunca passa de 100%. Em uma visão larga aparecem em colunas alinhadas, com uma barrinha de CPU
 - Volumes e imagens, só para consulta: abra a lista, veja quais containers usam cada um e clique no nome para copiar. Dá para desligar qualquer um nas configurações
 - Iniciar, parar e reiniciar um container, ou rodar Compose up, stop e restart em um projeto inteiro
+- Logs do projeto inteiro, de todos os serviços ou só dos que você escolher
+- Parar todos os containers em execução de uma vez, depois de confirmar
+- Anexar o VS Code a um container em execução (precisa da extensão Dev Containers)
 - Um painel de detalhes para cada container. **Info** mostra a imagem, o endereço, a saúde, as portas, os mounts, as variáveis de ambiente (os valores ficam ocultos até você clicar) e os labels do Compose.
 - Logs ao vivo no painel de detalhes, com filtro, quebra de linha, horário e acompanhar. As linhas de log em JSON ganham cor, um tom conforme o nível e abrem como JSON formatado ao clicar. Também dá para abri-los no terminal integrado, e um shell também.
 - Copiar a URL ou o id do container, inspecionar, abrir o arquivo Compose ou a pasta do projeto, tudo pelo menu de mais opções

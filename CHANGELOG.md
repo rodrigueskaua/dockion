@@ -4,6 +4,21 @@ All notable changes to dockion are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
+### Added
+
+- Logs of a whole project, for all services or the ones you pick
+- Attach Visual Studio Code to a running container
+- Stop all running containers at once
+- Loading placeholders while the first list loads
+
+### Fixed
+
+- Starting a project now keeps its env files, and warns when its folder or a Compose file is missing
+- A Docker engine that fails to start says why right away
+- The play button of a project responds on the first click
+
 ## [0.4.0] - 2026-12-21
 
 ### Added

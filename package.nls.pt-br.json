@@ -30,5 +30,8 @@
   "config.showImages.description": "Mostra a seção Imagens na barra lateral. É somente leitura e só pede a lista ao Docker quando você a abre.",
   "config.terminalLocation.description": "Onde abrir os shells dos containers e os logs no terminal.",
   "config.terminalLocation.enum0": "Abre os shells e os logs no terminal como uma aba de editor ao lado do painel de detalhes.",
-  "config.terminalLocation.enum1": "Abre no painel de terminal, na parte de baixo."
+  "config.terminalLocation.enum1": "Abre no painel de terminal, na parte de baixo.",
+  "command.projectLogs.title": "Mostrar logs do projeto",
+  "command.attach.title": "Anexar o Visual Studio Code",
+  "command.stopAll.title": "Parar todos os containers"
 }

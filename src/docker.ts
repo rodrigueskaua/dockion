@@ -5,6 +5,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { DockerEvent, parseEvent } from './events';
 import { ImageInfo, parseImage, parseVolume, VolumeInfo } from './extras';
+import { launch, startAndWait } from './launch';
 import { classifyFailure, ContainerInfo, DockerFailure, parseContainer } from './parse';
 import { mergeLogs } from './problems';
 import { parseStats, scaleCpu, Usage } from './stats';
@@ -87,6 +88,23 @@ export const recentLogs = (id: string, count = 5): Promise<string[]> =>
     });
   });
 
+/** A read-only terminal that stays open after the command ends, so there is time to read it. */
+export const outputTerminal = (args: string[]): vscode.Pseudoterminal => {
+  const output = new vscode.EventEmitter<string>();
+  let child: ChildProcess | undefined;
+  return {
+    onDidWrite: output.event,
+    open: () => {
+      child = spawn(dockerPath(), args, { env: dockerEnv() });
+      const write = (chunk: Buffer) => output.fire(chunk.toString('utf8').replace(/\r?\n/g, '\r\n'));
+      child.stdout?.on('data', write);
+      child.stderr?.on('data', write);
+      child.on('error', (error) => output.fire(error.message));
+    },
+    close: () => child?.kill(),
+  };
+};
+
 export const isDockerUp = async (): Promise<boolean> => {
   try {
     await run(['info', '--format', '{{.ServerVersion}}']);
@@ -126,29 +144,23 @@ const which = (command: string): Promise<boolean> =>
     execFile(process.platform === 'win32' ? 'where' : 'which', [command], { env: dockerEnv() }, (error) => resolve(!error));
   });
 
-const launch = (command: string, args: string[]): Promise<void> =>
-  new Promise((resolve, reject) => {
-    const child = spawn(command, args, { env: dockerEnv(), detached: true, stdio: 'ignore' });
-    child.on('error', reject);
-    child.unref();
-    resolve();
-  });
+const launchWithPath = (command: string, args: string[]): Promise<void> => launch(command, args, dockerEnv());
 
 export const detectEngines = async (): Promise<Engine[]> => {
   const engines: Engine[] = [];
   if (process.platform === 'darwin') {
     if (existsSync('/Applications/OrbStack.app')) {
-      engines.push({ id: 'orbstack', label: 'OrbStack', start: () => launch('open', ['-g', '-a', 'OrbStack']) });
+      engines.push({ id: 'orbstack', label: 'OrbStack', start: () => launchWithPath('open', ['-g', '-a', 'OrbStack']) });
     }
     if (existsSync('/Applications/Docker.app')) {
-      engines.push({ id: 'docker-desktop', label: 'Docker Desktop', start: () => launch('open', ['-g', '-a', 'Docker']) });
+      engines.push({ id: 'docker-desktop', label: 'Docker Desktop', start: () => launchWithPath('open', ['-g', '-a', 'Docker']) });
     }
     if (await which('colima')) {
-      engines.push({ id: 'colima', label: 'Colima', start: () => launch('colima', ['start']) });
+      engines.push({ id: 'colima', label: 'Colima', start: () => launchWithPath('colima', ['start']) });
     }
   } else if (process.platform === 'win32') {
     const exe = 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe';
-    if (existsSync(exe)) engines.push({ id: 'docker-desktop', label: 'Docker Desktop', start: () => launch(exe, []) });
+    if (existsSync(exe)) engines.push({ id: 'docker-desktop', label: 'Docker Desktop', start: () => launchWithPath(exe, []) });
   } else {
     if (await which('systemctl')) {
       engines.push({
@@ -165,11 +177,5 @@ export const detectEngines = async (): Promise<Engine[]> => {
   return engines;
 };
 
-export const waitForDocker = async (timeoutMs: number, token: vscode.CancellationToken): Promise<boolean> => {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline && !token.isCancellationRequested) {
-    if (await isDockerUp()) return true;
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-  }
-  return false;
-};
+export const startEngine = (engine: Engine, token: vscode.CancellationToken): Promise<boolean> =>
+  startAndWait(engine.start, isDockerUp, { timeoutMs: 120000, intervalMs: 2000, cancelled: () => token.isCancellationRequested });
