@@ -17,11 +17,13 @@ const info = (overrides: Partial<ContainerInfo>): ContainerInfo => ({
   service: 'redis',
   workingDir: '/srv/backend',
   configFiles: [],
+  envFiles: [],
   mounts: [],
   ...overrides,
 });
 
 const snapshot = (overrides: Partial<Snapshot>): Snapshot => ({
+  loading: false,
   failure: undefined,
   failureMessage: undefined,
   total: 1,
@@ -133,4 +135,11 @@ test('hides a section the user turned off in the settings', () => {
   assert.doesNotMatch(html, /data-extra="volumes"/);
   assert.match(html, /data-extra="images"/);
   assert.doesNotMatch(renderBody(snapshot({ shown: new Set<string>() }), brandUrl), /data-extra=/);
+});
+
+test('shows placeholders, not "no containers", before Docker answers', () => {
+  const html = renderBody(snapshot({ loading: true, total: 0 }), brandUrl);
+  assert.match(html, /class="skel"/);
+  assert.match(html, /aria-label="Loading containers"/);
+  assert.doesNotMatch(html, /No containers yet/);
 });

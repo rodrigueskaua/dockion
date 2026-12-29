@@ -14,6 +14,7 @@ const container = (name: string, project: string | undefined, host: number, stat
   service: undefined,
   workingDir: undefined,
   configFiles: [],
+  envFiles: [],
   mounts: [],
 });
 

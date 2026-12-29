@@ -28,6 +28,7 @@ export class Model {
   private shown = new Set<string>(['volumes', 'images']);
   private volumes: VolumeInfo[] = [];
   private images: ImageInfo[] = [];
+  private loaded = false;
   failure: DockerFailure | undefined;
   failureMessage: string | undefined;
 
@@ -120,6 +121,7 @@ export class Model {
     ]);
     this.volumes = volumes;
     this.images = images;
+    this.loaded = true;
     this.notify();
   }
 
@@ -147,6 +149,7 @@ export class Model {
       .filter((image) => matches(imageName(image)))
       .sort((a, b) => imageName(a).localeCompare(imageName(b)));
     return {
+      loading: !this.loaded,
       failure: this.failure,
       failureMessage: this.failureMessage,
       total: this.containers.length,

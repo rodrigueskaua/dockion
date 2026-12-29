@@ -119,5 +119,18 @@
   "Turn off": "Desativar",
   "Start anyway": "Subir mesmo assim",
   "Port {0} ({1}) is in use by {2}": "A porta {0} ({1}) está em uso por {2}",
-  "{0} needs ports that are already in use": "{0} precisa de portas que já estão em uso"
+  "{0} needs ports that are already in use": "{0} precisa de portas que já estão em uso",
+  "Start existing containers": "Iniciar containers existentes",
+  "The folder of {0} was not found: {1}": "A pasta de {0} não foi encontrada: {1}",
+  "Some Compose files of {0} were not found": "Alguns arquivos do Compose de {0} não foram encontrados",
+  "Show the logs of which services?": "Mostrar os logs de quais serviços?",
+  "Install": "Instalar",
+  "Attaching to a container needs the Dev Containers extension.": "Para anexar a um container é preciso a extensão Dev Containers.",
+  "No containers are running.": "Nenhum container está em execução.",
+  "Stop all": "Parar todos",
+  "Stop all running containers ({0})?": "Parar todos os containers em execução ({0})?",
+  "Stopping all containers": "Parando todos os containers",
+  "Show project logs": "Mostrar logs do projeto",
+  "Attach Visual Studio Code": "Anexar o Visual Studio Code",
+  "Loading containers": "Carregando containers"
 }

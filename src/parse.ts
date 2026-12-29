@@ -17,6 +17,7 @@ export interface ContainerInfo {
   service: string | undefined;
   workingDir: string | undefined;
   configFiles: string[];
+  envFiles: string[];
   mounts: string[];
 }
 
@@ -82,6 +83,7 @@ export const parseContainer = (row: Record<string, string>): ContainerInfo => {
     service: labels['com.docker.compose.service'],
     workingDir: labels['com.docker.compose.project.working_dir'],
     configFiles: (labels['com.docker.compose.project.config_files'] ?? '').split(',').filter(Boolean),
+    envFiles: (labels['com.docker.compose.project.environment_file'] ?? '').split(',').filter(Boolean),
     mounts: parseMounts(row.Mounts ?? ''),
   };
 };

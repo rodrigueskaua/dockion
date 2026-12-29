@@ -165,6 +165,18 @@ body { margin: 0; padding: 0 0 24px; font-family: var(--vscode-font-family); fon
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0.4; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+.skel { animation: appear 200ms var(--ease) 120ms both; }
+.skrow { display: flex; align-items: center; gap: 10px; margin: 1px 6px; padding: 5px 8px; min-height: 42px; box-sizing: border-box; animation: breathe 1.3s ease-in-out infinite; }
+.skrow:nth-child(2) { animation-delay: 120ms; }
+.skrow:nth-child(3) { animation-delay: 240ms; }
+.skrow:nth-child(4) { animation-delay: 360ms; }
+.skico, .sktxt i { background: rgba(128, 128, 128, 0.2); }
+.skico { width: 32px; height: 32px; flex: none; border-radius: 50%; }
+.sktxt { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.sktxt i { display: block; height: 9px; width: 46%; border-radius: 4px; }
+.sktxt i + i { height: 8px; width: 72%; opacity: 0.7; }
 .enter .row, .project.opening .children .row { animation: rise 320ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
 .row.changed .dot { animation: pop 320ms var(--ease) both; }
 .row.pending .ico::before, .row.pending .pico::before { content: ''; position: absolute; inset: -3px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--vscode-progressBar-background, var(--vscode-focusBorder)); animation: spin 900ms linear infinite; animation-delay: var(--spin-offset, 0ms); }

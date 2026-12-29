@@ -36,6 +36,9 @@ The container view of Microsoft's [Container Tools](https://marketplace.visualst
 - Memory and CPU for each running container and the total for each project. CPU is the share of all your cores, so it never goes past 100%. In a wide view they show as aligned columns with a small CPU bar
 - Volumes and images, read-only: open the list, see which containers use each one, click a name to copy it. Turn either one off in the settings
 - Start, stop and restart a container, or run Compose up, stop and restart for a whole project
+- Logs of a whole project, for all services or the ones you pick
+- Stop every running container at once, after a confirmation
+- Attach VS Code to a running container (needs the Dev Containers extension)
 - A details panel for each container. **Info** shows the image, address, health, ports, mounts, environment variables (values stay hidden until you click them) and Compose labels.
 - Live logs in the details panel, with filter, wrap, timestamps and follow. JSON log lines are colored, tinted by level, and open as formatted JSON when you click them. They can also open in the integrated terminal, and so can a shell.
 - Copy the URL or the container id, inspect, open the Compose file or the project folder, all from the more menu
