@@ -22,7 +22,6 @@ export const launch = (command: string, args: string[], env?: NodeJS.ProcessEnv)
         fail();
       });
     });
-    child.unref();
   });
 
 export interface WaitOptions {
